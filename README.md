@@ -4,7 +4,7 @@
 
 [zabc@njtech.edu.cn](mailto:zabc@njtech.edu.cn) | [ORCID 0009-0001-2523-700X](https://orcid.org/0009-0001-2523-700X)
 
-[Read the paper](main.pdf) | [TeX source](main.tex) | [Citation](CITATION.cff) | [GitHub](https://github.com/shiwei-math/type-f-luck-torsion-approximation)
+[Read the paper](main.pdf) | [TeX source](main.tex) | [Citation](CITATION.cff) | [DOI 10.5281/zenodo.25780094](https://doi.org/10.5281/zenodo.25780094) | [GitHub](https://github.com/shiwei-math/type-f-luck-torsion-approximation)
 
 ## Overview
 

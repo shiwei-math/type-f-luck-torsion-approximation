@@ -10,6 +10,7 @@ authors:
     orcid: "https://orcid.org/0009-0001-2523-700X"
 version: "1.0.0"
 date-released: "2026-12-30"
+doi: "10.5281/zenodo.25780094"
 repository-code: "https://github.com/shiwei-math/type-f-luck-torsion-approximation"
 license: MIT
 keywords:
@@ -31,4 +32,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0001-2523-700X"
   year: 2026
   month: 12
-  notes: "Preprint, December 30, 2026."
+  doi: "10.5281/zenodo.25780094"
+  notes: "Preprint, December 30, 2026. Archived at Zenodo (https://doi.org/10.5281/zenodo.25780094)."
