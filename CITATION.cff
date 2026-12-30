@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when referencing these results."
+title: "Torsion approximation for groups of type F and closed nonaspherical manifolds"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Shiwei
+    affiliation: "Nanjing Tech University, Nanjing 211816, China"
+    email: zabc@njtech.edu.cn
+    orcid: "https://orcid.org/0009-0001-2523-700X"
+version: "1.0.0"
+date-released: "2026-12-30"
+repository-code: "https://github.com/shiwei-math/type-f-luck-torsion-approximation"
+license: MIT
+keywords:
+  - integral homology
+  - cellular torsion
+  - analytic torsion
+  - L2-torsion
+  - finite classifying space
+  - cofinal chain
+  - Heisenberg group
+preferred-citation:
+  type: unpublished
+  title: "Torsion approximation for groups of type F and closed nonaspherical manifolds"
+  authors:
+    - family-names: Chen
+      given-names: Shiwei
+      affiliation: "Nanjing Tech University, Nanjing 211816, China"
+      email: zabc@njtech.edu.cn
+      orcid: "https://orcid.org/0009-0001-2523-700X"
+  year: 2026
+  month: 12
+  notes: "Preprint, December 30, 2026."

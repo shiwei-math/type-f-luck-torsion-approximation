@@ -1,0 +1,3291 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Torsion approximation for groups of type F and closed nonaspherical manifolds},
+ pdfauthor={Shiwei Chen},
+ pdfsubject={Integral, cellular and analytic torsion along normal residual chains}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\mathcal D}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\an}{\mathrm{an}}
+\DeclareMathOperator{\Clust}{Clust}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\GL}{GL}
+\newcommand{\SLthree}{%
+  \special{pdf:code /Span << /ActualText <FEFF0053004C2083> >> BDC}%
+  \mathrm{SL}_3\special{pdf:code EMC}}
+\DeclareRobustCommand{\Lsq}{%
+  \leavevmode
+  \special{pdf:code /Span << /ActualText (\string\376\string\377\string\000L\string\000\string\262) >> BDC}%
+  \(L^2\)\special{pdf:code EMC}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\fk}{\det\nolimits^{+}}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\string:#1}}
+\newcommand{\hexagon}[1]{\href{https://hexagonmath.org/#1}{Hexagon~#1}}
+\newcommand{\zenodo}[1]{\href{https://zenodo.org/records/#1}{Zenodo~#1}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\begin{document}
+
+\title[Torsion approximation for groups of type \(F\)]
+ {Torsion approximation for groups of type \(F\)\\
+  and closed nonaspherical manifolds}
+\author{Shiwei Chen}
+\address{Nanjing Tech University, Nanjing 211816, China}
+\email{zabc@njtech.edu.cn}
+\thanks{ORCID \href{https://orcid.org/0009-0001-2523-700X}{0009-0001-2523-700X}}
+\date{December 30, 2026}
+\subjclass[2020]{58J52, 20J05, 20F65, 57M07}
+\keywords{Integral homology, cellular torsion, analytic torsion, \Lsq{}-torsion,
+ finite classifying space, cofinal chain, Heisenberg group}
+
+\begin{abstract}
+We construct a group with a finite classifying space on which every
+normal residual chain misses the \Lsq{}-torsion by at least
+\(3(\log 2)/4\) in normalized signed integral homology torsion.
+On a second such group the joint cluster set of integral and cellular
+torsion can be any nonempty closed subset of \([-\log 2,0]^2\), even
+along chains cofinal among all finite quotients. Both groups have
+vanishing \Lsq{}-Betti numbers and \Lsq{}-torsion \(-\log 2\).
+A third example is linear over the integers and has two distinct
+limits on the parity subchains of a pro-\(3\) cofinal chain, with
+integral growth concentrated in degree three. The constructions use
+finite classifying spaces built from tori. In a singular Heisenberg
+calculation the least and greatest numbers of selected edges of one
+type in maximum matchings determine the two finite invariants.
+Smooth thickening gives the doubled joint prescription for integral
+and analytic torsion on a closed nonaspherical manifold.
+\end{abstract}
+
+\maketitle
+
+\section{Three kinds of approximation}
+
+A finite classifying space \(Z=BG\) has a useful feature for the
+study of approximation. Every connected cover \(Z_N=N\backslash
+\widetilde Z\) is itself a classifying space. Its homology depends
+only on the subgroup \(N\). We ask whether the torsion in this
+homology recovers the \Lsq{}-torsion of \(G\), and how closely
+the homological statistic tracks the cellular one on the same covers.
+
+A group admitting such a \(Z\) has \emph{type \(F\)}. For a space or
+group \(B\) with finitely generated integral homology write
+\[
+ \tau_j(B)=\log|\Tor H_j(B;\Z)|,\qquad
+ \rho^\Z(B)=\sum_j(-1)^j\tau_j(B),
+\]
+using natural logarithms and taking the sum when it is finite.
+In a finite based real chain complex \(V\) give the bases the
+Euclidean metric and put
+\[
+ \rho(V)=-\sum_j(-1)^j\log\fk d_j .
+\]
+Here \(\fk\) is the product of the positive singular values, equal
+to one in rank zero. For \(N\lhd G\) of index \(I_N<\infty\) put
+\begin{equation}\label{eq:TS}
+ T(N)=\frac{\rho^\Z(N)}{I_N},\qquad
+ C_Z(N)=\frac{\rho(C_*(Z_N;\R))}{I_N}.
+\end{equation}
+The cells are lifted from a single CW structure on \(Z\). We use
+the same sign for the group trace upstairs. We call a complex
+det-\Lsq{}-acyclic if it is of determinant class and has zero
+reduced \Lsq{}-homology. In particular all \(b_j^{(2)}\) vanish.
+
+Our chains \(N_i\) consist of finite-index subgroups normal in the
+whole group. They are descending and \emph{residual} if
+\(\bigcap_i N_i=1\). We say \emph{profinitely cofinal} if every
+finite quotient factors through \(G/N_i\) for all large \(i\),
+and \emph{pro-\(p\) cofinal} for this condition restricted to finite
+\(p\)-group quotients. Residually \(p\) means that those quotients
+separate points. All chains we construct descend strictly. We may
+adjoin \(N_0=G\). A constraint given by a finite quotient is imposed
+starting at \(N_1\). We write \(\Clust\) for the set of subsequential
+limits, using the same subsequence in both coordinates of a pair.
+Throughout put \(a=\log 2\) and \(I_i=I_{N_i}\).
+
+\begin{mainthm}[Concentration in degree three]\label{thm:main}
+There exists a residually \(3\) group \(G_1\le\GL_n(\Z)\) with a
+finite classifying space \(Z_1\) whose universal cover is
+det-\Lsq{}-acyclic with \(\rho^{(2)}(G_1)=-a\). There is a pro-\(3\)
+cofinal normal residual chain of \(3\)-power index such that, with
+\(I_i=[G_1:N_i]\),
+\begin{equation}\label{eq:main}
+ \frac{\tau_j(N_i)}{I_i}=\mathbf 1_{\{j=3\}}c_i a+o(1),\qquad
+ C_{Z_1}(N_i)=-c_i a+o(1),\qquad
+ c_i=\begin{cases}1/4&i\text{ odd},\\3/4&i\text{ even}.\end{cases}
+\end{equation}
+In particular the two parity limits of \((T,C_{Z_1})\) are
+\((-a/4,-a/4)\) and \((-3a/4,-3a/4)\).
+\end{mainthm}
+
+A pro-\(3\) cofinal chain can miss all quotients of order two.
+We next impose every finite quotient. The first example gives an
+inequality independent of the chain.
+
+\begin{mainthm}[A uniform gap]\label{thm:uniform}
+There exists a residually finite group \(G_U\) with a finite
+classifying space \(Z_U\) whose universal cover is det-\Lsq{}-acyclic
+with \(\rho^{(2)}(G_U)=-a\). Every descending normal residual chain
+in \(G_U\) satisfies
+\begin{equation}\label{eq:uniform}
+ -a/4\ \le\ \liminf_i T(N_i)\ \le\ \limsup_i T(N_i)\ \le\ 0 .
+\end{equation}
+For \(j\ne3\), \(\tau_j(N_i)/I_i\to0\). There is a profinitely
+cofinal normal residual chain along which
+\((T,C_{Z_U})\to(-a/4,-a/4)\).
+\end{mainthm}
+
+Thus all integral accumulation values stay at least \(3a/4\) away
+from the group invariant. The bound concerns integral homology on
+every chain. The assertion for the cellular statistic specifies one
+chain. On a different group even the two coordinates can be prescribed
+independently.
+
+\begin{mainthm}[Joint cluster sets]\label{thm:square}
+There exists a residually finite group \(G_K\) with a finite
+classifying space \(Z_K\) whose universal cover is det-\Lsq{}-acyclic
+with \(\rho^{(2)}(G_K)=-a\). For every finite-index normal subgroup
+\(M_0\lhd G_K\) and every nonempty closed \(E\subseteq[-a,0]^2\),
+there is a profinitely cofinal normal residual chain with
+\(N_1\le M_0\) and
+\begin{equation}\label{eq:joint}
+ \Clust\big(T(N_i),C_{Z_K}(N_i)\big)=E.
+\end{equation}
+\end{mainthm}
+
+For instance \(\{(0,-a)\}\) gives the correct cellular limit and
+zero signed integral limit. The singleton \(\{(-a,0)\}\) interchanges
+the outcomes. The square is a range of realizable values. We make
+no maximality assertion. (For prescribed joint cluster sets of matrix
+pseudodeterminants in finitely generated large groups, see
+\cite[Theorem~1]{RequirebuzzJoint} and Section~\ref{sec:related}.)
+The following result explains a difference
+between the groups in these examples. Here \(H\) is the integral
+Heisenberg group and \(A_X\) is the right-angled Artin group of the
+graph of \(X\).
+
+\begin{mainthm}[Integral representations]\label{thm:linear}
+If \(X\) is the universal simplicial cover of a finite connected
+flag complex with deck group \(H^k\), the action on generators gives
+an embedding
+\[
+                 A_X\rtimes H^k\ \lhook\joinrel\longrightarrow\
+                 \GL_n(\Z)
+\]
+for some finite \(n\). This includes \(G_1\). For \(k=6\) there
+is a fixed such group of type \(F\), det-\Lsq{}-acyclic with
+invariant \(-a\), realizing every \(E\) of Theorem~\ref{thm:square}
+on normal residual chains without the cofinality or initial quotient
+requirement. Both \(G_U\) and \(G_K\) contain \(\Gamma_3\) of
+Proposition~\ref{prop:lock}. Each \(\Gamma_p\) is nonlinear over
+every field. None of these examples
+containing \(H\) embeds in a \(\mathrm{CAT}(0)\) group, a hyperbolic
+group or a virtually compact special group.
+\end{mainthm}
+
+\newpage
+\begin{maincor}[Closed manifolds]\label{cor:man}
+There is a closed connected oriented smooth nonaspherical manifold
+\(M\) with \(\pi_1 M=G_K\) and det-\Lsq{}-acyclic universal cover of
+analytic \Lsq{}-torsion \(-2a\). For every \(M_0,E\) as in
+Theorem~\ref{thm:square} its chains satisfy
+\[
+ \Clust\left(\frac{\rho^\Z(M_{N_i})}{I_i},
+        \frac{\log T_{\an}(M_{N_i})}{I_i}\right)
+    =2E=\{(2x,2y):(x,y)\in E\}
+\]
+for every fixed Riemannian metric on \(M\), lifted to the covers.
+There is also such a manifold with group \(G_U\) and benchmark
+\(-2a\) for which every normal residual chain has all normalized
+signed integral accumulation values in \([-a/2,0]\).
+\end{maincor}
+
+\subsection{Which conjectures fail}
+In L\"uck's formulation \cite[Setup~0.1, Definition~1.4 and
+Conjecture~1.11]{LuckGrowth} one takes the limit of the normalized
+finite invariant. Parts (1) and (3) ask for cellular torsion and,
+under vanishing of the \Lsq{}-Betti numbers, signed integral torsion.
+Part (2) concerns analytic torsion on closed Riemannian bases.
+Theorem~\ref{thm:main} contradicts (1) and (3) on the whole chain
+and separately on each parity subchain. Even on either subchain,
+which is still normal, residual and pro-\(3\) cofinal, every limit
+exists and the proposed equality fails. Theorems~\ref{thm:uniform}
+and~\ref{thm:square} also give failures with full profinite
+cofinality. Corollary~\ref{cor:man} refutes (2) and (3) together,
+for example by taking \(E=\{(0,0)\}\).
+
+For the integral assertion see also the published survey
+\cite[Conjecture~8.9]{LuckSurvey} (Conjecture~7.11 in the preprint)
+and Hughes--L\"uck \cite[Conjecture~1.2]{HL}. In the latter
+the normalization is already included and the displayed endpoint
+\(2m+1\) is unspecified for general finite complexes. We take the
+finite sum over all degrees as in \cite{LuckGrowth}.
+
+Okun--Schreve \cite[pp.~1--2]{OS} and Kevin Li, L\"oh,
+Moraschini, Sauer and Uschold
+\cite[Definition~1.2 and \S4.2.4]{KLi} discuss the group formulation
+using the alternating sum of degreewise upper limits. Type \(F\)
+implies type \(FL\) by the finite free cellular resolution. We check
+the determinant condition in Section~\ref{sec:infinite}. Writing
+\(a_{j,i}=\tau_j(N_i)/I_i\), Theorem~\ref{thm:main} gives
+\[
+ \sum_j(-1)^j\limsup_i a_{j,i}=-3a/4,\qquad
+ \limsup_i\sum_j(-1)^j a_{j,i}=-a/4 .
+\]
+The exceptional degree is odd. Thus the degreewise formulation also
+fails on the full chain and on each parity subchain.
+
+The closed aspherical manifold questions of L\"uck
+\cite[Conjecture~1.12]{LuckGrowth}, Kirstein--Kremer--L\"uck
+\cite[Conjectures~6.8 and 6.11]{KKL} and Hughes--L\"uck
+\cite[Conjecture~1.1]{HL} remain open here. In particular the
+odd-dimensional assertion in Conjecture~6.11 requires residuality
+in the full fundamental group of a closed aspherical manifold.
+D'Ambrosio \cite[Theorem~1.2 and Lemma~3.1]{DAmbrosio} gives an
+integral linear example with fully profinitely cofinal chains for
+homological torsion. Our linear joint prescription in
+Theorem~\ref{thm:linear} uses normal residual chains that miss a
+quotient of order two.
+
+\subsection{How the constructions fit together}
+We start with a group ring element acting on the regular
+representation of a group \(\Gamma\). Adding a sphere and a cell
+realizes the element as a cellular differential, as in Kammeyer
+\cite[\S5.2]{Kam}. This operation can destroy asphericity.
+Section~\ref{sec:realization} instead uses the resulting complex
+to index a diagram of tori and replaces the section by \(B\Gamma\).
+Its relative chains retain the desired differential, shifted one
+degree. This gives us actual subgroup homology.
+
+There are two possible losses. A finite relative group can disappear
+in an extension of free lattices. Even when the integral order is
+known, the metric on free homology can affect the cellular answer.
+Sections~\ref{sec:infinite} and~\ref{sec:finite} give a comparison
+on free resolutions which accounts for both losses. For the
+pro-\(3\) tower in Section~\ref{sec:chains} we work directly with the pair of covered
+spaces, using a cyclic cover of \(3\)-power degree.
+
+The Heisenberg determinants of Section~\ref{sec:input} give the
+two constants of Theorem~\ref{thm:main}. On cofinal chains in
+\(H\) this determinant converges to the infinite one. The graph
+of groups in Section~\ref{sec:prime} changes which finite quotients
+of \(H\) are visible. Section~\ref{sec:all} then proves
+Theorem~\ref{thm:uniform}.
+To obtain \eqref{eq:joint} we need an additional effect. Two
+independent Heisenberg factors give a singular finite matrix. Its
+maximal minors enter the integral order through their greatest
+common divisor and the cellular determinant through their Euclidean
+norm. Sections~\ref{sec:mixed}--\ref{sec:prescribe} compute both
+and vary the two periods. Sections~\ref{sec:reflection}
+and~\ref{sec:smooth} develop the linear and manifold consequences.
+Section~\ref{sec:related} compares the constructions with earlier work.
+
+\section{A finite aspherical realization}\label{sec:realization}
+
+Let \(\Gamma\) be a residually finite group with finite connected
+classifying space \(B\), with a chosen vertex. Use a finite list
+of pairs \((D_\nu,d_\nu)\) with \(D_\nu\in\Z\Gamma\) and
+\(d_\nu\ge3\). Repetitions are allowed. The space built in this
+section depends on this list. We will keep it fixed as the finite
+quotients vary.
+
+\subsection{A marked pair}
+Use free left modules for cellular chains on universal covers.
+For a group ring element \(b\), write \(R_b\) for right multiplication
+on coefficients, so that \(R_b(g)=gb\). For real coefficients
+inversion of the group basis is a linear unitary carrying \(R_b\)
+to left multiplication by \(b^*\). The singular laws of a square operator and its adjoint
+agree, since the traces of all positive powers of their Gram
+operators agree by cyclicity, and the total masses agree. Polynomial
+approximation on a common compact spectral interval suffices.
+Thus left convolution and right multiplication give the same log
+determinants in the applications below. Right multiplication by a
+multiplier supported in a subgroup preserves its left cosets,
+whereas left multiplication preserves its right cosets. Thus the
+group trace of its singular law is unchanged by enlarging the group.
+In finite groups the same holds with traces divided by group order.
+
+Following Kammeyer \cite[Theorem~8 and \S5.2, (21)--(22)]{Kam},
+wedge \(B\) with a sphere \(S^{d_\nu-1}\) for each entry and attach
+one \(d_\nu\)-cell for that entry. If \(D_\nu=\sum n_g g\), pinch
+the attaching sphere into spheres indexed by the support. On the
+\(g\)-summand use a whisker in \(B^{(1)}\) representing \(g\) and
+a map of degree \(n_g\) to the corresponding sphere. Use a constant
+map for empty support. Let \(Y\) be the resulting complex. Each
+lift starts the whisker at a chosen vertex and ends it at the
+specified translate. Thus the new boundary on the translate at
+\(h\) is \(hD_\nu\). The map misses the open cells of \(B\) of
+dimension at least two and all other new spheres and balls. This
+also excludes cross terms between entries in adjacent degrees.
+
+After the new spheres are collapsed the attaching maps have values
+in a graph. Since \(d_\nu-1\ge2\), they extend over their balls
+in that graph. This gives a cellular retraction \(f_0:Y\to B\)
+inducing an isomorphism on fundamental groups and the projection
+onto the first summand in
+\[
+ C_*(\widetilde Y)=C_*(\widetilde B)\oplus
+ \bigoplus_\nu[\,\Z\Gamma\xrightarrow{R_{D_\nu}}\Z\Gamma\,]_{d_\nu,d_\nu-1}.
+\]
+The subscripts give the source and target degrees.
+
+Replace \(Y\) by a finite connected simplicial complex up to based
+homotopy equivalence, using simplicial approximation and mapping
+cylinders for the attachments. Subdivide it once to obtain a flag
+complex \(L\). This means every clique spans a simplex, since
+pairwise comparable faces form a chain. Mark \(\pi_1 L=\Gamma\)
+by the equivalence and \(f_0\). Let \(F=|\sd L|\), where \(\sd\)
+is barycentric subdivision, and take a based cellular representative
+\(f:F\to B\) of this composite. It is also cellular on \(L\),
+since each old skeleton is contained in the new one. Write
+\[
+ M_f=(F\times[0,1])\cup_{(x,1)\sim f(x)} B ,
+\]
+with \(F\) identified with the free end at zero. We use the cone
+convention \(\partial(e,l)=(\partial e+fl,-\partial l)\) on chains.
+
+\begin{lemma}\label{lem:pair}
+Over \(\Z\Gamma\) there is an integral chain homotopy equivalence
+\begin{equation}\label{eq:split}
+ C_*(\widetilde M_f,\widetilde F)\ \simeq\
+ \Cone(\widetilde f_*)\ \simeq\
+ \bigoplus_\nu
+ [\,\Z\Gamma\xrightarrow{-R_{D_\nu}}\Z\Gamma\,]_{d_\nu+1,d_\nu}.
+\end{equation}
+It descends to every finite cover associated with \(U\lhd\Gamma\).
+\end{lemma}
+
+\begin{proof}
+Orient the cylinder cells to obtain the displayed cone. The marked
+equivalence and the based homotopy lift, giving an integral chain
+homotopy equivalence on the source and a homotopy of maps to the
+target. Chain-homotopic maps have isomorphic algebraic cones by the
+triangular change using the homotopy. A chain equivalence of sources
+induces a chain equivalence of cones, for example by the split
+filtration by target and suspended source. This also justifies using
+the simplicial chains on \(L\) in place of those on \(\sd L\).
+The identity cone on the entire core contracts, leaving the
+suspended summands. All homotopies descend under coinvariants.
+\end{proof}
+
+\subsection{The torus diagram}
+For a simplicial complex \(P\), let \(T_\sigma=(S^1)^\sigma\)
+for each nonempty face \(\sigma\). Use the one-vertex cell structure
+on each circle, based at \(1\). Inclusions of faces give coordinate
+inclusions of tori by inserting \(1\)'s. Define \(\D(P)\) by taking
+one block
+\begin{equation}\label{eq:flag}
+        T_{\sigma_0}\times\Delta^p
+     \qquad(\varnothing\ne\sigma_0<\cdots<\sigma_p)
+\end{equation}
+for each strict flag. On the face of the simplex obtained by
+deleting \(\sigma_j\), glue to the shortened flag by the identity
+on torus coordinates for \(j>0\), and by \(T_{\sigma_0}\to
+T_{\sigma_1}\) for \(j=0\). Thus \(\D(P)\) is the homotopy colimit
+over the nonempty faces. It projects to \(|\sd P|\) and has the
+section given by the identity points. The section is a subcomplex.
+
+Write \(\D=\D(L)\) and let \(s:F\to\D\) be the section. Form
+\begin{equation}\label{eq:pushout}
+        Z=\D\cup_{s(F)=F}M_f,\qquad G=\pi_1 Z .
+\end{equation}
+Attaching \eqref{eq:flag} in increasing order of \(p\) by cellular
+maps, and using the cellular cylinder, gives a finite CW structure.
+The inclusion \(F\to M_f\) induces an isomorphism of fundamental
+groups, so van Kampen gives \(\pi_1\D\cong G\).
+The map \(\D\to F\xrightarrow{f}B\) agrees on the section with
+the retraction \(M_f\to B\). We obtain a retraction \(Z\to B\)
+and a split epimorphism
+\[
+                    \pi:G\longrightarrow \Gamma .
+\]
+Using the basepoint path in the cylinder, the two inclusions of
+\(B\) and \(F\) give the same subgroup \(\Gamma\) of \(G\).
+
+The coordinate maps to \((S^1)^{V(L)}\) on all blocks agree
+under the identifications and extend constantly over \(M_f\).
+On each \(T_\sigma\) this map detects its entire fundamental group,
+so these subgroups inject in \(G\). Multiplying the coordinates
+gives an epimorphism
+\begin{equation}\label{eq:height}
+ \ell:G\longrightarrow\Z,\qquad
+ \ell|_{\Gamma}=0,\qquad \ell(\text{each positive coordinate loop})=1 .
+\end{equation}
+
+\subsection{Including the empty face}
+Write \(\D^+(P)\) for the same diagram with the empty face allowed,
+with \(T_\varnothing\) a point. The extra flags form the cone on
+the section. Write \(S_P\) for the ordinary union of the tori
+including their common origin. We give all unions the weak CW
+topology, also for infinitely many tori.
+
+\begin{lemma}\label{lem:gluing}
+If \(P\) is finite dimensional, the projection
+\(\D^+(P)\to S_P\) forgetting the flag is a homotopy equivalence.
+\end{lemma}
+
+\begin{proof}
+Filter both spaces by the maximum cardinality of the faces used.
+Stage zero consists of a point. For a face \(\sigma\) of size \(b>0\)
+let \(B_\sigma\) be the diagram space on all its proper faces,
+including the empty one, and let \(C_\sigma\) be the union of the
+corresponding coordinate subtori in \(T_\sigma\). The diagram on
+all faces of \(\sigma\) is the mapping cylinder \(P_\sigma\) of
+\(B_\sigma\to T_\sigma\). The last barycentric coordinate of the
+terminal face \(\sigma\) is the cylinder parameter. In particular
+\(P_\sigma\to T_\sigma\) is a homotopy equivalence, and
+\(B_\sigma\to C_\sigma\) is one by induction applied to the
+boundary of \(\sigma\).
+
+The passage from stage \(b-1\) to stage \(b\) is the pushout
+attaching \(\coprod_{|\sigma|=b}P_\sigma\) along
+\(\coprod_{|\sigma|=b}B_\sigma\). For the ordinary union it attaches
+\(\coprod_{|\sigma|=b}T_\sigma\) along
+\(\coprod_{|\sigma|=b}C_\sigma\). Indeed coordinate intersections
+satisfy \(T_\sigma\cap T_\tau=T_{\sigma\cap\tau}\), and distinct
+faces of size \(b\) meet only over earlier stages. These are
+topological pushouts by the weak CW topology. In both diagrams
+the inclusions of the attaching ends into the \emph{new} pieces
+are CW cofibrations. Thus both pushouts compute homotopy pushouts,
+as one also sees by inserting mapping cylinders on the attaching
+ends. The gluing lemma applies to the three objectwise equivalences.
+The maps from the coproducts to the old stages need not be injective.
+There are only finitely many sizes, proving the result.
+\end{proof}
+
+\subsection{The cover marked by the retraction}
+Let \(X\) be the lifted simplicial complex on the universal cover
+of \(L\). It is locally finite and flag. Indeed the vertices of a
+clique project to distinct vertices since every edge projects to
+an edge. Their images span a simplex. Lifting this simplex at one
+vertex recovers all the other vertices by uniqueness of edge lifts.
+The same argument applies to the intermediate covers.
+
+For a flag complex \(P\) denote by \(A_P\) the right-angled Artin
+group on its graph, with one generator per vertex and one commutator
+relation per edge.
+
+\begin{proposition}\label{prop:aspherical}
+The space \(Z\) is a finite \(K(G,1)\), and
+\[
+                    G\cong A_X\rtimes \Gamma
+\]
+with \(\Gamma\) acting on generators by deck transformations of \(X\).
+\end{proposition}
+
+\begin{proof}
+Pull back \(\widetilde B\to B\) by the retraction \(Z\to B\).
+The result is the connected cover for \(\ker\pi\). On \(\D\) the
+cover is pulled back from \(F\), and a lift of a flag carries the
+same torus. The cylinder pulls back to the cylinder of the lift
+\(\widetilde f:|\sd X|\to\widetilde B\). The restrictions to the
+two pieces and their intersection are connected because their
+fundamental groups map onto \(\Gamma\). Thus the cover is
+\[
+       \widehat Z=\D(X)\cup_{|\sd X|}M_{\widetilde f}.
+\]
+Collapsing the contractible CW subcomplex \(\widetilde B\) is a
+homotopy equivalence by the cofibration property. The quotient is
+\(\D(X)\) with the cone on its section attached, exactly
+\(\D^+(X)\). Lemma~\ref{lem:gluing} gives a homotopy equivalence
+\(\widehat Z\to S_X\).
+
+The one- and two-cells of \(S_X\) give the indicated presentation
+of \(A_X\). Every sphere in \(S_X\) has compact image and so lies
+in a finite CW subcomplex, hence in the Salvetti complex of a
+finite full subgraph. The latter is aspherical by the Salvetti
+theorem \cite[Theorem~2.6]{Charney}, since \(X\) contains all
+cliques as faces. It follows that all higher homotopy groups of
+\(S_X\), hence of \(Z\), vanish.
+
+The collapse and projection are \(\Gamma\)-equivariant maps and ordinary
+homotopy equivalences. A path in \(\widetilde B\) from the chosen
+basepoint to its \(h\)-translate maps to the constant path at the
+vertex of \(S_X\). Thus basepoint transport for the splitting by
+\(B\) identifies conjugation by \(h\) on the kernel with the
+permutation of coordinate loops induced by \(h\). This gives the
+stated action without requiring an equivariant contraction of
+\(\widetilde B\).
+\end{proof}
+
+
+This semidirect product is a graph-wreath product
+\cite[Theorem~A and \S3.1]{KM}. The lifted Artin action occurs in
+Leary \cite[proof of Corollary~10.5]{Leary} and Leary--Vankov
+\cite[\S2]{LV}. Requirebuzz
+\cite[Theorem~3, Lemmas~5--6, \S4.3, Proposition~9 and \S7]{RequirebuzzNS}
+uses graph-wreath products and a cone resolution, including a cyclic
+diagonal cone comparison, to realize small
+singular spectra in finite classifying spaces. The construction
+there allows cyclic vertex groups. D'Ambrosio
+\cite[Proposition~4.1]{DAmbrosio} independently uses a cyclic product
+and clique comparison for finite-cover integral torsion (see
+Section~\ref{sec:related}). Here we will use both the
+actual pair \((Z,\D)\) and a resolution comparing integral lattices
+and homology metrics on its covers.
+
+\begin{lemma}\label{lem:resid}
+The group \(G\) is residually finite. If \(\Gamma\) is residually
+\(p\), then \(G\) is residually \(p\).
+\end{lemma}
+
+\begin{proof}
+The projection detects any nontrivial deck coordinate. For a
+nonidentity word in \(A_X\) let \(W\) be its finite vertex support.
+Only finitely many nonidentity deck transformations send a vertex
+of \(W\) into \(W\) or into the neighbors of another vertex of \(W\),
+by local finiteness and freeness on vertices. Choose a finite-index
+normal \(U\lhd\Gamma\) avoiding them, of \(p\)-power index in the
+second case. Then \(W\) projects to an induced subgraph of
+\(U\backslash X\). In fact an edge downstairs lifts at any prescribed
+initial lift, so no new adjacency can occur.
+
+Killing generators outside an induced subgraph is a retraction
+onto its Artin group. Thus the word survives in the Artin group
+of the finite quotient graph. This group is residually \(p\)
+for every prime by Berlai--Ferov \cite[Corollary~4.5]{BF}, also
+by Toinet \cite[Theorem~6.15]{Toinet} applied to the identity
+conjugacy class. Intersect the kernel of a separating finite
+\(p\)-quotient with all its \(\Gamma/U\)-translates. The resulting
+quotient embeds in a finite product of \(p\)-groups and carries the
+action. Its semidirect product with \(\Gamma/U\) separates the
+word and is a \(p\)-group when \(\Gamma/U\) is one.
+\end{proof}
+
+\section{The infinite torsion and its sign}\label{sec:infinite}
+
+\subsection{Conventions and determinant class}
+For a finite free \(\Gamma\)-CW complex, complete its based cellular
+complex using \(\ell^2(\Gamma)\). Use the group trace at the identity
+and the ordinary matrix trace. For a differential \(B\) let
+\(\mu_B\) be the trace distribution of \(|B|=(B^*B)^{1/2}\). Write
+\[
+ \log\fk B=\int_{(0,\infty)}\log s\dd\mu_B(s),\qquad
+ \rho^{(2)}=-\sum_j(-1)^j\log\fk\partial_j .
+\]
+Thus the kernel is omitted in this convention
+\cite[Definitions~3.11 and 3.29]{LuckBook}. Determinant class means
+that each integral is finite. We call the complex
+\emph{det-\Lsq{}-acyclic} if it is of determinant class and all
+its reduced \Lsq{}-homology groups vanish.
+
+Residual finiteness gives soficity and hence the Determinant
+Conjecture by Elek--Szab\'o \cite[Theorem~5]{ES}. We recall the
+direct argument in our setting. For any integral group ring matrix
+\(B\) over a countable residually finite group, use a normal residual chain and normalize
+the finite regular traces by the quotient order. The spectra of the
+Gram matrices lie in a common bounded interval by finite support.
+Traces of fixed polynomials in them eventually agree with the
+infinite traces, since only finitely many group elements occur and
+only the identity contributes eventually. This gives weak convergence
+of the singular laws. The product of the nonzero eigenvalues of
+each finite Gram matrix is a positive integer by its characteristic
+polynomial. Thus the finite log integrals omitting zero are nonnegative.
+
+For \(M>0\), the function taking value zero at zero and value
+\(\max\{\log s,-M\}\) at \(s>0\) is bounded and upper semicontinuous
+on the common interval. Its infinite integral is at least the upper
+limit of the finite integrals of this function, hence nonnegative.
+Letting \(M\to\infty\) by monotone convergence after subtraction
+from a common upper bound gives \(\log\fk B\ge0\). This is a
+one-sided estimate. It does not identify the limiting logarithms.
+
+
+\subsection{Changing resolutions}
+We recall the additivity we need from L\"uck
+\cite[Theorem~3.35(1), Lemmas~3.39 and~3.41]{LuckBook}, see also
+Hughes--L\"uck \cite[Definition~2.6 and Theorem~2.7]{HL}.
+For a degreewise isometrically split short exact sequence of finite
+Hilbert chain complexes, det-\Lsq{}-acyclicity of two terms implies
+that of the third, and torsions add. Indeed weak exactness gives
+vanishing of the third reduced homology. The long homology complex
+is then zero, and the metric terms of the splittings vanish.
+
+We can also change between finite based free complexes by integral
+chain homotopy equivalences over our group rings. To see the torsion
+assertion, the comparison cone has an integral contraction \(s\).
+The odd-to-even block of \(d+s\) is invertible over the group ring,
+since \((d+s)^2=1+s^2\) and \(s^2\) is nilpotent. Its log determinant
+computes the torsion of the contraction by the cited lemmas.
+The matrix and its inverse have uniformly bounded norms upstairs
+and on all finite quotients. In the latter the absolute determinants
+are one. The Gram spectra belong to a common compact subinterval
+of \((0,\infty)\), so polynomial approximation of \(\log\) there
+and convergence of traces give log determinant zero upstairs.
+Now apply additivity to the cone. In particular free resolutions
+can be compared by the integral comparison theorem. A finite
+classifying space also implies torsion-freeness, since a subgroup
+of prime order would have finite integral cohomological dimension.
+Thus the group invariant is computed on \(\widetilde Z\)
+\cite[Definition~2.11]{HL}.
+
+\subsection{The clique comparison}
+Set \(\A=A_X\), with generator \(g_v\) for a vertex \(v\) of \(X\).
+For \(P=X,\widetilde B\) set
+\[
+ M(P)=\Z\A\otimes_\Z C_*(P),\qquad
+ (b,\gamma)(c\otimes\sigma)=b\,\gamma(c)\otimes\gamma\sigma .
+\]
+Use unaugmented chains, with simplices of \(X\) ordered by a vertex
+order on \(L\). Every simplex has trivial deck stabilizer, since
+a stabilizer fixes the barycenter. The resulting complexes are finite and based free over
+\(\Z G\). In fact induction from \(\Gamma\) identifies
+\((c,\gamma)\otimes\sigma\) with \(c\otimes\gamma\sigma\).
+Let \(F_*=1\otimes\widetilde f_*:M(X)\to M(\widetilde B)\).
+
+On the modules of \(M(X)\) replace the simplicial differential by
+the weighted deletion
+\[
+ d_W(c\otimes\sigma)=
+ \sum_{i=0}^q(-1)^i c(g_{v_i}-1)\otimes
+     [v_0,\ldots,\widehat v_i,\ldots,v_q],
+ \quad \sigma=[v_0,\ldots,v_q],\quad q>0.
+\]
+Call this complex \(W\), with zero differential out of degree zero.
+The factors within a simplex commute. Thus opposite deletion orders
+cancel, and
+\[
+ \Theta(c\otimes\sigma)=c\prod_{v\in\sigma}(g_v-1)\otimes\sigma
+\]
+defines a chain map \(W\to M(X)\). The cubical formula occurs in
+Papadima--Suciu \cite[(14)]{PS}. For the product of differences,
+including the identity on the empty clique, see Yifeng Li
+\cite[Proposition~11.3(ii)]{YLi}. Form
+\begin{equation}\label{eq:cones}
+ \PP=\Cone(F_*\Theta),\qquad \UU=\Cone(F_*),\qquad
+ \Phi=(1,\Theta):\PP\longrightarrow\UU .
+\end{equation}
+
+\begin{lemma}\label{lem:resolution}
+With the natural augmentation \(\PP\) is a finite free resolution
+of \(\Z\) over \(\Z G\).
+\end{lemma}
+
+\begin{proof}
+The universal cover of \(S_X\) has vertices \(\A\) and a cube
+based at \(c\in\A\) for each nonempty clique, with upper \(v\)-face
+based at \(cg_v\) and lower face based at \(c\). The lift fixing
+the identity vertex gives the deck action of \(\Gamma\) on these
+labels, and \(\A\) acts by left translation. Map \(\PP\) onto its
+cubical chains by \(1\otimes\epsilon_{\widetilde B}\) in degree zero
+and by \((e,l)\mapsto(-1)^{j-1}l\) for \(j>0\), identifying a
+simplex of size \(j\) with the corresponding cube. For \(j\ge2\)
+the two signs agree since
+\((-1)^{j-2}(-d_W l)=(-1)^{j-1}d_W l\). In degree one the core
+boundary augments to zero and
+\(\epsilon_{\widetilde B}\widetilde f_*[v]=1\), giving
+\(c(g_v-1)\). Thus this is an augmented chain map.
+
+The kernel is \(\Z\A\) tensored with the chains of the contractible
+\(\widetilde B\), with degree zero replaced by the augmentation
+kernel. It is acyclic. The cubical space is contractible by
+Proposition~\ref{prop:aspherical} and its proof. This proves exactness.
+In passing to subgroups we take coinvariants of \(\PP\). The cubical
+vertex module has stabilizer \(\Gamma\) and would in general lose
+homology under ordinary coinvariants.
+\end{proof}
+
+\begin{proposition}\label{prop:up}
+Suppose each \(R_{D_\nu}\) on \(\ell^2(\Gamma)\) is injective and
+has finite log determinant \(m_\nu\). Then \(\widetilde Z\) is
+det-\Lsq{}-acyclic and
+\begin{equation}\label{eq:infty}
+             \rho^{(2)}(G)=\sum_\nu(-1)^{d_\nu}m_\nu .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+An injective square multiplier has dense image by equality of the
+kernel dimensions for it and its adjoint. By induction and
+\eqref{eq:split}, \(\UU\) is det-\Lsq{}-acyclic. Its torsion is
+the right side of \eqref{eq:infty}, since each source degree is
+\(d_\nu+1\). This cancels the entire complex of the core before
+taking any numerical torsion. No acyclicity assumption on
+\(\widetilde B\) as an \Lsq{}-complex is necessary.
+
+In orbit bases \(\Phi_j\) has identity blocks and right multipliers
+by clique products. A clique subgroup is free abelian on its
+vertices by retraction. Its multiplier has symbol
+\(\prod_{v\in\sigma}(u_v-1)\) on the corresponding torus. It is
+nonzero almost everywhere and its log modulus is integrable of
+mean zero, since for Haar probability on \(\T\)
+\[
+                 \int_\T\log|1-u|\dd u=0 .
+\]
+This follows by Jensen's formula and the integrable logarithmic
+singularity at one. Induction preserves the singular law. Filter
+\(\Cone(\Phi)\) by original chain degree on both copies. The
+subquotients are the two-term maps \(\Phi_j\) in degrees \(j+1,j\),
+so by the orthogonal splittings the cone is det-\Lsq{}-acyclic of
+torsion zero. Apply additivity again to
+\(\UU\hookrightarrow\Cone(\Phi)\twoheadrightarrow\Sigma\PP\),
+where suspension reverses the sign. This gives the same vanishing
+and torsion for \(\PP\) as for \(\UU\). Lemma~\ref{lem:resolution}
+and the comparison of resolutions finish the proof.
+\end{proof}
+
+\section{Integral and metric comparison in finite covers}\label{sec:finite}
+
+The comparison in \eqref{eq:cones} has a finite version with
+different errors for the two statistics. We allow singular
+reductions throughout. Write \(b_j\) for a rational Betti number.
+
+\subsection{Two facts about based complexes}
+Suppose \(V\) is a finite free integral chain complex with its
+chosen bases orthonormal. Write \(Z_j^\circ=\ker d_j\) and
+\(B_j^\circ=\im d_{j+1}\) for the integral cycles and boundaries.
+Use \(\vol\) for the covolume in the real span, taking value one
+for the zero lattice. Denote by \(\Reg_j\) the covolume of free
+homology in the real homology with quotient metric, equivalently
+in the harmonic space. Then
+\begin{equation}\label{eq:reg}
+ \rho(V_\R)=\sum_j(-1)^j\big(\log|\Tor H_j(V)|-\log\Reg_j\big).
+\end{equation}
+Indeed the cycle lattice is primitive. Extending its basis in the
+chain lattice, then projecting the extra vectors orthogonally to
+the complement of the cycles, gives a lattice of covolume
+\(1/\vol Z_j^\circ\). The differential carries this lattice
+bijectively onto \(B_{j-1}^\circ\). Saturating \(B_j^\circ\) inside
+\(Z_j^\circ\) divides its volume by the torsion order. Projection
+of the remaining lattice to homology therefore gives
+\[
+ \fk d_j=\vol Z_j^\circ\,\vol B_{j-1}^\circ,\qquad
+ \vol Z_j^\circ=\frac{\vol B_j^\circ\,\Reg_j}{|\Tor H_j(V)|}.
+\]
+Taking the signed sum proves \eqref{eq:reg}.
+
+In particular a fixed integral chain homotopy equivalence over a
+group ring changes the finite cellular log torsion by at most
+\(O(\sum_j b_j)\) in all finite covers. The equivalence and a fixed
+homotopy inverse have uniformly bounded operator norms by their
+finite coefficient sums. On real homology the induced inverse maps
+have the same bounds by minimizing over representatives. They
+identify the free lattices and so change the log covolumes by
+\(O(b_j)\) in degree \(j\).
+
+For a real chain isomorphism \(P:V\to V'\) we will also use
+\begin{equation}\label{eq:isometry}
+ |\rho(V')-\rho(V)|\le
+ \sum_j\big|\log|\det P_j|\big|
+ +\sum_j\big|\log|\det H_j(P)|\big|.
+\end{equation}
+Determinants between metric spaces are in orthonormal bases.
+Use the filtration by boundaries, cycles and chains, with quotient
+metrics. The determinant on chains is the product on the three
+successive quotients. The differential identifies chains modulo
+cycles in degree \(j\) with boundaries in degree \(j-1\), with
+absolute determinant \(\fk d_j\). Taking determinants in this
+commuting square and alternating cancels the two occurrences of
+each boundary determinant, proving \eqref{eq:isometry}.
+
+\subsection{A uniform comparison}
+Fix \(U\lhd\Gamma\) of index \(h\), put \(Q_U=\Gamma/U\), and let \(D_{\nu,U}\) denote the integral right multiplier
+on \(\Z Q_U\). Write
+\begin{equation}\label{eq:coeff}
+ \alpha_\nu=\frac{\log|\Tor\coker D_{\nu,U}|}{h},\quad
+ \beta_\nu=\frac{\log\fk D_{\nu,U}}h,\quad
+ \epsilon=\sum_\nu\frac{\dim_\Q\ker(D_{\nu,U}\otimes\Q)}h .
+\end{equation}
+All these numbers can be computed on the image of each supporting
+subgroup by coset repetition. They are uniformly bounded. For an
+integer matrix the product of its positive singular values is at
+least one by the Gram characteristic polynomial. The torsion order
+of its cokernel is the gcd of the rank-size minors by Smith form
+and is at most that product by exterior powers. Uniform bounds on
+the operator norms give the assertion after division of the logs by
+\(h\).
+
+Let \(\A\twoheadrightarrow B_0\) be a finite equivariant quotient
+of order \(b\) on which \(U\) acts trivially. Write \(b_v\) for the
+label of \(g_v\) in \(B_0\). Choose a prime \(m\nmid b\), and
+adjoin a cyclic factor \(C_m=\langle w\rangle\) with trivial deck
+action. Use the homomorphism
+\begin{equation}\label{eq:product}
+ G\longrightarrow (B_0\times C_m)\rtimes Q_U,\qquad
+ g_v\longmapsto (b_v,w),\qquad
+ \gamma\longmapsto\gamma U\quad(\gamma\in\Gamma).
+\end{equation}
+It is onto. Raising any Artin generator to the order of its first
+label gives a generator of the pure cyclic factor. For the kernel
+\(N\) we have
+\[
+ N=\ker(\A\to B_0\times C_m)\rtimes U,\qquad
+ N\cap\Gamma=U,\qquad I_N=hbm .
+\]
+For a closely related cyclic-product comparison for homological
+torsion preserving a prescribed finite quotient, see D'Ambrosio
+\cite[Proposition~4.1]{DAmbrosio} and Section~\ref{sec:related}.
+
+\begin{proposition}\label{prop:transfer}
+For the kernels in \eqref{eq:product}, with constants depending
+only on the fixed complexes and maps,
+\begin{equation}\label{eq:transfer}
+\begin{aligned}
+ \frac{\tau_j(N)}{I_N}
+   &=\sum_{d_\nu=j}\alpha_\nu+O\left(\frac{\log(2m)}m\right),\\
+ \frac{b_j(N)}{I_N}&=O(1/m+\epsilon),\\
+ C_Z(N)&=\sum_\nu(-1)^{d_\nu}\beta_\nu+
+   O\left(\frac{\log(2m)}m+\epsilon\log(2bm)\right).
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take coinvariants in \eqref{eq:cones} first by the fibre kernel
+and then by \(U\). The second operation changes only the cell
+labels since \(U\) acts trivially on \(Q=B_0\times C_m\). This
+gives the orbit bases of the coinvariants. In particular
+\[
+ \UU_N=\Z[Q]\otimes\Cone((f_U)_*),
+\]
+where \(f_U\) acts on the covers of \(L,B\) associated to \(U\).
+The weights in \(\PP_N\) are the right multipliers \(b_v w-1\).
+They are well defined on the lifted vertex orbits. This is an
+identification by permutations of bases.
+
+\smallskip
+\noindent\emph{The integral splittings.}
+In \(\Z[C_m]\) the norm vector \(\xi=\sum_{j=0}^{m-1}w^j\)
+has augmentation \(m\). If \(J_m\) is the kernel of augmentation,
+\(\Z\xi\oplus J_m\) has index \(m\). Both summands are preserved by
+the cyclic action and are orthogonal over \(\R\). Tensor with
+\(\Z[B_0]\). The sum of the two resulting subcomplexes in
+\(\PP_N\) has index \(m^b\) per lifted core cell or simplex of
+the \(U\)-cover. The sum of log indices is \(O(hb\log m)\).
+The norm part is integrally the old complex without the cyclic
+factor, and isometric to it over \(\R\) upon using
+\(\xi/\sqrt m\). Its total rank, Betti sum, log torsion orders
+and absolute cellular log torsion are \(O(hb)\). Indeed it has
+\(O(hb)\) cells with uniformly bounded boundary norms. Apply the
+integer matrix bounds above to incoming boundaries, whose
+cokernels differ from homology by a free quotient.
+
+On \(\Z[B_0]\otimes J_m\), a label \(b_v\) of order \(s\) has
+\[
+                  |\det(b_v w-1)|=m^{b/s}.
+\]
+Each \(s\)-cycle on \(B_0\) combines with \(C_m\) into one
+\(sm\)-cycle because \((s,m)=1\). On the augmentation quotient
+one sees the original \(s\)-cycle. The factor
+\((1-X^{sm})/(1-X^s)\) on the kernel evaluates to \(m\) at
+\(X=1\). Taking the product over cliques, \(\Phi\) on the
+augmentation part is an integral injection and a real chain
+isomorphism, with total log index \(O(hb\log m)\).
+
+For either inclusion, if the quotient complex is finite \(V\),
+the induced homology kernel and cokernel have orders at most
+\(|V_{j+1}|\) and \(|V_j|\) by exactness. A lift of a torsion
+element of the image is torsion, since some multiple is in the
+finite kernel. The remaining target torsion modulo image torsion
+injects in the cokernel. Thus both inclusions together change the
+log torsion in each degree by \(O(hb\log m)\), even when there
+is free homology.
+
+On the target augmentation part, \eqref{eq:split} gives
+\(b(m-1)\) copies of the reduced list of two-term complexes.
+Each block contributes a free kernel in degree \(d_\nu+1\)
+and the cokernel in degree \(d_\nu\), of equal free ranks.
+The total real homology dimension of this part is
+\(2hb(m-1)\epsilon\). Dividing by \(hbm\) and restoring the
+factor \(1-1/m\) at cost \(O(1/m)\) gives the first two estimates.
+
+\smallskip
+\noindent\emph{The metric on homology.}
+On the augmentation part the chain term of \eqref{eq:isometry}
+is bounded by the log indices already computed, since the
+coefficient lattices have identical metrics on both sides. Each
+difference operator is normal and its eigenvalue moduli are at
+least \(2\sin(\pi/(sm))\ge4/(sm)\) there. Hence \(\Phi\) and its
+inverse have norms at most \((2bm)^{O(1)}\), as clique size is
+bounded. The same applies to their maps on quotient homology.
+Its dimension just computed gives the error
+\(O(\epsilon\log(2bm))\) after normalization. In particular this
+logarithm has no dependence on \(h\).
+
+The target differential is identity on the coefficient factor
+tensored with the ordinary cone differential. Choose an orthonormal
+real basis on that factor and apply the fixed integral comparison
+\eqref{eq:split} separately to each ordinary cone. Formula
+\eqref{eq:reg} bounds the metric cost by a constant times total
+Betti number. This step does not require that orthonormal basis
+to be integral. Each differential from degree \(d_\nu+1\)
+contributes \((-1)^{d_\nu}h\beta_\nu\) per copy. Add the norm
+part by orthogonality, and apply the same fixed-equivalence bound
+to the comparison of \(\PP\) with cellular chains, using
+Lemma~\ref{lem:resolution}. The second estimate absorbs this last
+cost, proving the third.
+\end{proof}
+
+\subsection{Preserving a finite quotient}\label{sec:constraint}
+Suppose a kernel \(M\lhd G\) of finite index is prescribed. Take
+for \(B_0\) the actual image of \(\A\) in \(G/M\), with the
+action by conjugation. Choose \(m\) next, arbitrarily large and
+prime to \(b\). For every finite-index normal
+\(U\lhd\Gamma\) with \(U\le M\cap\Gamma\), the kernel
+in \eqref{eq:product} lies in \(M\). Its two components separately
+die in \(G/M\), whether or not the fibre and deck images there
+intersect. Thus \(b,m\) can be fixed before taking \(U\) small
+enough to control \(\epsilon\log(2bm)\).
+
+The group \(G\) is finitely generated, so its finite-index normal
+subgroups can be enumerated, by counting homomorphisms to finite
+permutation groups. Taking \(M\) at step \(i\) to be the intersection
+of a prescribed initial kernel, the preceding kernel and the next
+enumerated subgroup gives a profinitely cofinal chain whenever we
+can make the required choices of \(U\). Residual finiteness then
+gives trivial intersection. Strictness will follow by restriction
+to the particular subgroups on which the multipliers are supported.
+
+\section{The Heisenberg input}\label{sec:input}
+
+With commutator \([x,y]=xyx^{-1}y^{-1}\) write
+\[
+ H=\langle x,y,z\mid xyx^{-1}=yz,\ [x,z]=[y,z]=1\rangle
+   =\langle y,z\rangle\rtimes\langle x\rangle .
+\]
+This is the upper unitriangular integral group of size three,
+using the elementary generators in positions \(12,23,13\).
+We use either \(y^u z^v x^w\) or \(x^u y^v z^w\) as normal form.
+In the latter coordinates the product adds the central correction
+\(-vu'\) for the second triple \((u',v',w')\).
+Let \(K\) be the compact Heisenberg nilmanifold
+\(H\backslash H_3(\R)\), where \(H_3\) denotes the upper
+unitriangular group of size three. The real group is contractible
+in its three matrix coordinates. Left translation by the integral
+group is free and properly discontinuous, and reduction of the two
+horizontal coordinates followed by the central coordinate gives
+a compact fundamental region. Thus \(K\) is a finite \(K(H,1)\).
+
+For Kammeyer's standard generators \(a_0,b_0\) take \(x=a_0\),
+\(y=b_0a_0^{-1}\). In \(\Z H\) put
+\begin{equation}\label{eq:conjugacy}
+ D=1-2(1-y)x=1-2a_0+2b_0,\qquad
+ D'=1-2x(1-y)=xDx^{-1}.
+\end{equation}
+Conjugation is unitary upstairs and on each finite regular
+representation. In particular \(D'\) is the element of Shiwei
+Chen \cite[\S6.1]{SChen} in the same abstract shear generators.
+For a finite quotient \(Q\) write
+\(C_Q=\coker(R_{D_Q}:\Z Q\to\Z Q)\).
+The regular matrix is identity modulo two, even if coefficients
+merge. Its determinant is odd and \(C_Q\) is finite of order
+\(|\det R_{D_Q}|\), as in Kammeyer \cite[Proposition~15]{Kam}.
+Thus \(\alpha_D=\beta_D\) on every such quotient.
+For \(\Gamma=H,\ B=K,\ (D,3)\) the input \(Y\) of
+Section~\ref{sec:realization} is Kammeyer's nilmanifold with a
+two-sphere and three-cell \cite[Theorem~8, \S5.2]{Kam}. It has
+noncontractible universal cover. Indeed the ring map to \(\F_3\)
+taking \(x,z\) to \(1\) and \(y\) to \(-1\) kills \(D\), so
+the universal cokernel in degree two is nonzero.
+
+\subsection{The infinite value}
+For \(R_D\) we need the integral \emph{including} zero, assigning
+\(\log 0=-\infty\). Deninger's formula
+\cite[(5)--(6) and Theorem~11(a), (44)]{Den}, for
+\(1-a(y,z)x\) with \(a(y,z)=2(1-y)\), gives
+\begin{equation}\label{eq:deninger}
+ \int_{[0,\infty)}\log s\dd\mu_{R_D}(s)
+   =\int_\T\left(\int_\T\log|2(1-\eta)|\dd\eta\right)^+
+                \dd\zeta
+   =\log 2 ,
+\end{equation}
+where \(x^+=\max\{x,0\}\). Deninger's central generator
+\(y^{-1}x^{-1}yx\) is \(z^{-1}\) in our notation and the coefficient
+is independent of that variable. The convention for right
+multiplication was checked in Section~\ref{sec:realization}.
+See also \cite[\S3 and \S5.2]{Kam}.
+
+Finiteness in \eqref{eq:deninger} forces zero trace on the kernel
+projection, hence zero kernel by faithfulness. The adjoint has
+the same kernel dimension by the square singular-law identity.
+Thus the image is dense. In particular the log determinant in
+Proposition~\ref{prop:up} is \(a\). This use of the inclusive
+integral is essential to the kernel assertion.
+
+\subsection{The alternating finite quotients}
+Use the chain of \cite[\S6.2]{SChen} with \(p=3\) and multiplier two.
+For \(i\ge1\) put
+\begin{equation}\label{eq:quotients}
+ n_i=3^i,\qquad
+ r_i=\begin{cases}
+       n_i & i\ \text{odd},\\
+       3n_i & i\ \text{even},
+      \end{cases}
+ \qquad
+ Q_i=(C_{r_i}\times C_{n_i})\rtimes C_{n_i},
+\end{equation}
+where \(C_s\) denotes a cyclic group of order \(s\). The factors
+are generated by \(y,z,x\), in that order, and \(x\) acts by the
+shear above. This action is well defined since \(n_i\mid r_i\)
+and the \(n_i\)-th power of the shear is trivial. Put
+\[
+ U_i=\ker(H\longrightarrow Q_i),\qquad q_i=|Q_i|=n_i^2r_i .
+\]
+The normal form gives
+\(U_i=\langle y^{r_i},z^{n_i},x^{n_i}\rangle\).
+Each coordinate order divides its successor. Although consecutive
+\(r_i\) can agree, \(n_i\) always triples. Hence the \(U_i\)
+descend strictly and intersect trivially.
+
+\begin{proposition}\label{prop:finite}
+For \(n=n_i\), \(r=r_i\),
+\begin{equation}\label{eq:defect}
+ \delta_i:=\frac{\log|C_{Q_i}|}{q_i}
+   =\left(1-\frac{3n^2+1}{4nr}\right)\log 2
+      +O\left(\frac{\log n}{\sqrt n}\right).
+\end{equation}
+In particular \(\delta_i\) tends to \((\log 2)/4\) for odd \(i\)
+and to \(3(\log 2)/4\) for even \(i\).
+\end{proposition}
+
+\begin{proof}
+For a positive integer \(s\) let \(\mu_s\) be the \(s\)-th roots
+of unity. In the complex group algebra of \(\langle y,z\rangle\) in \(Q_i\)
+choose a common right eigenbasis \(v_{\beta,\zeta}\) for \(y,z\)
+with eigenvalues \((\beta,\zeta)\in\mu_r\times\mu_n\).
+For each pair use the block with basis \(v_{\beta,\zeta}x^j\),
+\(0\le j<n\). These blocks exhaust the regular representation
+by the coset decomposition. Since \(x^jyx^{-j}=yz^j\), the action is
+\[
+  (v_{\beta,\zeta}x^j)(1-y)x
+      =(1-\beta\zeta^j)v_{\beta,\zeta}x^{j+1},
+\]
+with return at \(x^n=1\). For \(d=\ord\zeta\) the determinant
+of \(R_{D_{Q_i}}\) on this block equals
+\begin{equation}\label{eq:block}
+ \Delta_{\beta,\zeta}
+    =1-2^n\prod_{j=0}^{n-1}(1-\beta\zeta^j)
+    =1-2^n(1-\beta^d)^{n/d}.
+\end{equation}
+Indeed only the identity and the full cycle occur in the determinant
+expansion, and the sign of the cycle times \((-1)^n\) is \(-1\).
+This formula also covers zero weights. No determinant vanishes by
+reduction modulo two.
+
+For a fixed \(\zeta\) the product over \emph{all} \(\beta\in\mu_r\)
+is a nonzero integer. The last expression in \eqref{eq:block} is
+an integral polynomial in \(\beta\) independent of the choice of
+\(\zeta\) of order \(d\), so the product is a Galois-invariant
+algebraic integer. Hence
+\[
+ 0\le\sum_{\beta\in\mu_r}\log|\Delta_{\beta,\zeta}|
+       \le r\log(1+4^n).
+\]
+The lower bound is for the sum. Since \(n\) is a power of three,
+all \(\zeta\) of order at most \(\sqrt n\) lie in the subgroup of
+order \(3^{\lfloor i/2\rfloor}\). Together
+they contribute \(O(n^{-1/2})\) after division by \(n^2r\)
+(compare \cite[Appendix~J.5, pp.~40--41]{Epoch}).
+
+If \(d>\sqrt n\), exactly \(d\) choices of \(\beta\) have
+\(\beta^d=1\), since \(d\mid r\). They give \(\Delta_{\beta,\zeta}=1\).
+For all other choices,
+\[
+  4/r\le 2\sin(\pi/r)\le |1-\beta^d|\le2 .
+\]
+Since \(r\le3n\), the log modulus of \(2^n(1-\beta^d)^{n/d}\)
+is \(n\log 2+O(\sqrt n\log n)\), uniformly. Its modulus is eventually
+at least two, so subtracting one changes the logarithm by at most
+\(\log 2\). Restoring the main term for small orders costs only
+\(O(n^{-1/2})\) after normalization. The fraction of pairs with a
+zero weight is
+\[
+ \frac{1}{nr}\sum_{d\mid n}d\varphi(d)
+   =\frac{1+\sum_{\nu=1}^i3^\nu(3^\nu-3^{\nu-1})}{nr}
+   =\frac{3n^2+1}{4nr},
+\]
+where \(\varphi\) is Euler's totient. Summation of \eqref{eq:block}
+now gives \eqref{eq:defect}.
+\end{proof}
+
+More generally let \(H(n)=\langle x^n,y^n,z^n\rangle\), the
+kernel of coordinate reduction modulo \(n\). At the principal
+levels \(r=n=p^i\) for a fixed odd prime \(p\), replace three by
+\(p\) in the small-order argument and use
+\[
+        \sum_{d\mid n}d\varphi(d)=\frac{pn^2+1}{p+1}.
+\]
+It follows that
+\begin{equation}\label{eq:principal}
+   \frac{\log |C_{H/H(p^i)}|}{p^{3i}}\ \longrightarrow\
+   \frac{a}{p+1}.
+\end{equation}
+See Ferudun \cite[Theorems~1--2]{Fer} and He--Jian
+\cite[Theorem~1.4(i)]{HJdet}. The alternating quotients and both
+determinant limits in Proposition~\ref{prop:finite} are exactly those
+of \cite[\S6.2, p.~15]{SChen}.
+
+\subsection{Which primes occur along the chain}\label{sec:primes}
+For comparison we record the arbitrary-quotient estimate of
+\cite[Theorem~D and \S\S6.1--6.2]{SChen}, see also
+\cite[Theorem~3.1]{Gray}. In a finite quotient of \(H\) put
+\(n=\ord z,\ r=\ord(y\bmod\langle z\rangle),\ y^r=z^s\),
+\(g=\gcd(n,s)\) and \(h_y=\ord y\). Commuting with \(x\) gives
+\(n\mid r\), and \(h_y=rn/g\). Define
+\[
+ \mathcal L(v)=v^{-2}\sum_{d\mid v}d\varphi(d)
+       =\prod_{q^j\parallel v}\frac{q+q^{-2j}}{q+1}.
+\]
+For a central character of order \(d\mid n\) the \(r\) possible
+values of \(\beta\) satisfy \(\beta^r=\zeta^s\). A zero weight
+occurs for \(d\) choices if \(d\mid s\), and for none otherwise,
+since \(d\mid r\). Thus the probability of a zero weight somewhere
+on the orbit is
+\[
+ \wp=\frac1{nr}\sum_{d\mid g}d\varphi(d)
+     =\frac{\mathcal L(g)}{h_y/g}\le \frac nr\,\mathcal L(n).
+\]
+Applying the cited estimate to \(D'\), with second polynomial
+constant one and hence no simultaneous zeros, gives
+\[
+ \frac{\log |C_Q|}{|Q|}
+      =a(1-\wp)+O\left(\frac{\tau(n)\log(2n)}n\right),
+\]
+where \(\tau\) counts divisors. This estimate allows an arbitrary
+return phase. Only the explicitly computed special quotients are
+needed for our examples.
+
+Under refinement \(n\mid n'\), \(r\mid r'\), and
+\(s'\equiv(r'/r)s\bmod n\), hence \(g\mid g'\).
+On a descending residual chain \(n\to\infty\), the error tends
+to zero and \(\mathcal L(g)\) decreases to a limit. The integers
+\(h_y/g\) have subsequences either constant or tending to infinity
+after further extraction. Thus at most countably many determinant
+limits arise on one such chain.
+
+In particular, let \(\mathcal S\) be the primes \(q\) dividing
+the actual order \(n_i\) of the central image at some stage \(i\).
+They then divide all later orders. If
+\(\sum_{q\in\mathcal S}1/q=\infty\), the factor for each such prime
+is eventually at most \(1-1/q+1/q^2\), so \(\mathcal L(n_i)\to0\).
+The determinant limit is then \(a\). The availability of these
+primes in the ambient group alone would be insufficient, as
+\eqref{eq:principal} illustrates. Profinite cofinality in \(H\)
+acquires every prime. The same conclusion holds for the restriction
+of a profinitely cofinal chain to a retract \(H\), by pulling back
+each finite-index normal subgroup under the retraction. More
+generally this works whenever the induced profinite topology on
+\(H\) is full.
+
+\section{A chain cofinal among finite three-group quotients}\label{sec:chains}
+
+Take \(\Gamma=H,\ B=K\) and the single entry \((D,3)\).
+Write \(G=G_1,\ Z=Z_1\) for the group and space of
+Section~\ref{sec:realization}. Proposition~\ref{prop:up} and
+\eqref{eq:deninger} give det-\Lsq{}-acyclicity and
+\(\rho^{(2)}(G)=-a\). Lemma~\ref{lem:resid} and
+\eqref{eq:quotients} show that \(G\) is residually \(3\). The extra
+cyclic factor of Proposition~\ref{prop:transfer} had order prime
+to the old fibre order. To stay entirely within \(3\)-groups we
+use the character \(\ell\) of \eqref{eq:height} on the actual
+covered pair.
+
+\subsection{The intersections with the deck group}
+\begin{lemma}\label{lem:lift}
+There are descending normal subgroups \(R_i\lhd G\) of \(3\)-power
+index with \(R_i\cap H=U_i\), forming a residual chain cofinal among
+finite \(3\)-group quotients. Writing \(\ell(R_i)=d_i\Z\) with
+\(d_i>0\), one has \(d_i\mid d_{i+1}\), and for \(k\ge0\)
+\begin{equation}\label{eq:cyclic}
+ N(i,k)=R_i\cap\ell^{-1}(d_i3^k\Z)
+\end{equation}
+is normal in \(G\) with \(N(i,k)\cap H=U_i\) and
+\([G:N(i,k)]=[G:R_i]3^k\).
+\end{lemma}
+
+\begin{proof}
+Take
+\[
+ R_i=\pi^{-1}(U_i)\cap
+ \bigcap_{\substack{M\lhd G,\ [G:M]=3^e\\0\le e\le i}}M .
+\]
+Finite generation of \(G\) makes this a finite intersection, since
+there are only finitely many permutation representations of any
+fixed degree. The diagonal quotient embeds in a product of finite
+\(3\)-groups. The \(R_i\) descend, are cofinal as asserted and
+have trivial intersection by Lemma~\ref{lem:resid}.
+
+Every quotient of order \(3^e\), \(e\le i\), kills the three powers
+\(y^{r_i},z^{n_i},x^{n_i}\) by Lagrange's theorem. Hence \(U_i\)
+lies in every term, while \(\pi|_H=\mathrm{id}\) gives the reverse
+inclusion on intersection with \(H\). This argument allows the
+images of \(A_X\) and \(H\) in a finite quotient to intersect.
+
+The map \(\ell\) is onto, so \(d_i\) divides \([G:R_i]\) and
+nesting gives \(d_i\mid d_{i+1}\). The homomorphism
+\(\ell|_{R_i}/d_i\) is onto \(\Z\). Reduction modulo \(3^k\)
+gives index \(3^k\) in \(R_i\). Formula~\eqref{eq:cyclic} shows
+normality in \(G\), and \(\ell|_H=0\) preserves the intersection.
+\end{proof}
+
+\subsection{Homology of the lifted torus diagram}
+
+For \(B\le G\), denote by \(Z_B\) the connected cover of \(Z\)
+and by \(\D_B\) the inverse image of \(\D\) there. The latter
+is connected since \(\pi_1\D\to G\) is an isomorphism.
+In this section all unlabeled homology is integral.
+Fix \(i\), and abbreviate
+\[
+          R=R_i,\qquad \nu=3^k,\qquad N=N(i,k).
+\]
+The constants in estimates with subscript \(i\) may depend on this
+entire finite stage.
+
+\begin{proposition}\label{prop:small}
+For each \(j\), as \(k\to\infty\) at fixed \(i\),
+\[
+ \rank H_j(\D_N)=O_i(1),\qquad
+ \tau_j(\D_N)=O_i(\log(\nu+1)).
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(E\to\D_R\) be the connected infinite cyclic cover for the
+primitive character \(\chi=\ell|_R/d_i\), with deck generator \(u\).
+Filter \(E\) by inverse images \(E_p\) of the skeleta of the
+parameter space \(F\), beginning with \(E_{-1}=\varnothing\).
+
+\smallskip
+\noindent\emph{The lifted pairs.}
+Pull a block \eqref{eq:flag} back first to the finite cover.
+The resulting blocks have the form \(T'\times\Delta^p\) with
+\(T'\) a connected finite cover of \(T_{\sigma_0}\). This is a
+pullback along the characteristic map, so that identifications on
+the boundary cause no ambiguity. Write \(b=|\sigma_0|\ge1\).
+The lattice of \(T'\) has finite index in \(\Z^b\). It contains a
+positive multiple of a coordinate vector, so the sum of coordinates
+is nonzero on this lattice. Conjugation by a basepoint path and
+division by \(d_i\) leave the restriction of \(\chi\) nonzero.
+This is where using only nonempty faces in \(\D\) is essential.
+
+If the image on this lattice is \(c\Z\), \(c>0\), then the pullback
+to \(E\) has \(c\) components. Each component, with its attaching
+part, is a pair
+\begin{equation}\label{eq:pairs}
+ (T''\times\Delta^p,T''\times\partial\Delta^p),\qquad
+ T''=\R^b/\ker(\chi|_{\pi_1 T'})\cong\R\times(S^1)^{b-1}.
+\end{equation}
+Indeed the kernel is a lattice of rank \(b-1\) in its real span.
+There are finitely many blocks at the fixed stage \(R\). Choose
+\(h>0\) divisible by all their image indices \(c\). Then \(u^h\)
+preserves every component and is translation by a vector \(v\)
+on its torus cover, with the simplex coordinate unchanged.
+On the pair \eqref{eq:pairs} the map
+\[
+             ([x],s)\longmapsto ([x+\theta v],s),
+                         \qquad 0\le\theta\le1 ,
+\]
+is a homotopy of pairs from the identity to \(u^h\).
+Cellular excision identifies \(H_j(E_p,E_{p-1})\) with the direct
+sum of the corresponding \(H_{j-p}(T'')\). Thus the separate
+homotopies suffice. They need no compatibility on different
+attaching faces.
+
+\smallskip
+\noindent\emph{The action on integral homology.}
+The relative groups are finitely generated over \(\Z\) and killed by
+\(u^h-1\). By exactness, multiplying any class of \(H_j(E_p)\)
+by \(u^h-1\) puts it in the image of \(H_j(E_{p-1})\).
+Each \(H_j(E_p)\) is an extension of a subgroup of the relative group
+by a quotient of the preceding group. Induction therefore gives
+\begin{equation}\label{eq:nil}
+ B_j:=H_j(E)\ \text{finitely generated over }\Z,\qquad
+              (u^h-1)^{1+\dim F} B_j=0 .
+\end{equation}
+In particular no splitting of the filtration on homology is assumed.
+
+As \(\D_N=E/\langle u^\nu\rangle\), its cellular chains are the
+quotient of \(C_*(E)\) by \(u^\nu-1\). Multiplication by this element
+is injective on the free \(\Z[u,u^{-1}]\)-chain modules. The
+homology sequence of the resulting short exact sequence gives
+\begin{equation}\label{eq:coinv}
+ 0\longrightarrow B_j/(u^\nu-1)B_j
+  \longrightarrow H_j(\D_N)
+  \longrightarrow\ker(u^\nu-1:B_{j-1}\to B_{j-1})
+  \longrightarrow0 ,
+\end{equation}
+where \(B_{-1}=0\). Both outer ranks are bounded, and the right
+term has torsion contained in the fixed group \(\Tor B_{j-1}\).
+
+\smallskip
+\noindent\emph{The integral estimate.}
+Let \(P\) be the matrix of \(u\) on \(B_j/\Tor B_j\).
+For \(\nu=ch+b'\), \(0\le b'<h\), equation~\eqref{eq:nil} gives
+\[
+             P^\nu=\sum_{s=0}^{\dim F}\binom cs(P^h-I)^sP^{b'} .
+\]
+All entries of \(P^\nu-I\) are polynomially bounded in \(\nu\).
+By Smith normal form the torsion order of its cokernel is the
+greatest common divisor of the minors of size \(\rank(P^\nu-I)\).
+It is bounded by any nonzero such minor in absolute value, with
+the empty minor equal to one at rank zero. The matrix size is
+fixed, so this is a polynomial bound even at a drop in rank.
+
+By right exactness of coinvariants the left term of \eqref{eq:coinv}
+maps onto this cokernel with kernel an image of \(\Tor B_j\).
+This costs at most the fixed factor \(|\Tor B_j|\). For any exact
+sequence \(0\to A\to B\to C\to0\) of finitely generated abelian
+groups, \(\Tor B\) maps into \(\Tor C\) with kernel \(\Tor A\).
+Applying \(|\Tor B|\le|\Tor A|\,|\Tor C|\) to \eqref{eq:coinv}
+proves the estimate.
+\end{proof}
+
+\subsection{The integral comparison}
+
+A finite relative group need not supply the same amount of absolute
+torsion. In the exact sequence
+\[
+       0\longrightarrow\Z\xrightarrow{\cdot e}\Z
+       \longrightarrow\Z/e\Z\longrightarrow0
+       \qquad(e\ge2)
+\]
+the entire order of the quotient is the index of the image between
+free lattices. In our covers the number of relative summands grows, but
+their common exponent stays fixed at a given \(i\).
+
+\begin{proposition}\label{prop:comparison}
+Keeping \(i\) fixed as above, put \(m=[G:N]/q_i\) and
+\(e_i=\exp C_{Q_i}\), with exponent one for the trivial group.
+Then
+\begin{equation}\label{eq:loss}
+\begin{aligned}
+ \big|\tau_3(Z_N)-m\log|C_{Q_i}|\big|
+ &\le \tau_3(\D_N)+\tau_2(\D_N)
+              +\rank H_3(\D_N)\log e_i,\\
+ \tau_j(Z_N)&\le \tau_j(\D_N)\qquad(j\ne3).
+\end{aligned}
+\end{equation}
+The rational Betti numbers of \(Z_N\) and \(\D_N\) agree in every
+degree.
+\end{proposition}
+
+\begin{proof}
+The components over \(M_f\) correspond to the \(H\)-orbits on
+\(N\backslash G\). As \(N\) is normal and \(N\cap H=U_i\), every
+orbit has size \(q_i\). Each of the \(m\) components is a copy of
+\((M_f)_{U_i}\) with exactly one free end \(F_{U_i}\), since
+\(\pi_1F\to\pi_1M_f\) is an isomorphism. Thus excision in
+\eqref{eq:pushout} and Lemma~\ref{lem:pair}, with the injective finite
+multiplier \(R_{D_{Q_i}}\), give
+\[
+ H_j(Z_N,\D_N)\cong
+   \begin{cases}
+     C=C_{Q_i}^{\oplus m} & j=3,\\
+     0 & j\ne3 .
+   \end{cases}
+\]
+Write \(P_j=H_j(\D_N)\) and \(V_j=H_j(Z_N)\).
+The inclusion induces isomorphisms away from degrees two and
+three, and the remaining sequence is
+\begin{equation}\label{eq:les}
+ 0\longrightarrow P_3\longrightarrow V_3\longrightarrow C
+   \xrightarrow{\partial}P_2\longrightarrow V_2\longrightarrow0.
+\end{equation}
+This proves the statement about ranks. For \(I=\im\partial\)
+we have \(I\subseteq\Tor P_2\), so
+\[
+           |\Tor V_2|=|\Tor P_2|/|I|.
+\]
+
+Identify \(P_3\) with its image and set
+\[
+              J=|V_3/(P_3+\Tor V_3)|.
+\]
+By \eqref{eq:les} the group of order \(J\) is a quotient of
+\(V_3/P_3\cong\ker\partial\), hence killed by \(e_i\).
+It is also a quotient of the free abelian group \(V_3/\Tor V_3\),
+whose rank equals that of \(P_3\). It follows that
+\begin{equation}\label{eq:index}
+  1\le J\le e_i^{\rank P_3},\qquad
+  |\Tor V_3|=\frac{|\Tor P_3|\,|C_{Q_i}|^m}{|I|J}.
+\end{equation}
+For the equality, the image of \(\Tor V_3\) in \(V_3/P_3\)
+has order \(|\Tor V_3|/|\Tor P_3|\), since
+\(P_3\cap\Tor V_3=\Tor P_3\). Its index in that group is \(J\),
+while the order of the group is \(|C_{Q_i}|^m/|I|\).
+Taking logarithms and using \(|I|\le|\Tor P_2|\) proves
+\eqref{eq:loss}.
+\end{proof}
+
+The index \(J\) explains a limitation of the determinant argument
+in Section~\ref{sec:primes}. The same exact sequence and index
+formula hold for an arbitrary finite-index normal \(N\lhd G_1\)
+with \(Q=H/(H\cap N)\), \(m=I_N/|Q|\) and \(C=C_Q^{\oplus m}\).
+There are always bounds
+\[
+                 J\le |C|,\qquad
+                 J\le(\exp C)^{\rank P_3}.
+\]
+The cofinal determinant estimate by itself supplies no estimate
+\(\log J=o(I_N)\). Whether this loss is negligible on every
+fully cofinal chain in \(G_1\) remains open here.
+
+\subsection{Cellular torsion of the same covers}
+\begin{proposition}\label{prop:twists}
+At fixed \(R=R_i\) and \(\nu=3^k\),
+\[
+       \rho(C_*(Z_N;\R))=-\nu[G:R]\delta_i+O_i(\log(2\nu)).
+\]
+\end{proposition}
+
+\begin{proof}
+The primitive character \(\lambda=\ell|_R/d_i\) gives this cyclic
+cover of \(Z_R\). After complexification the orthonormal character
+basis on the \(\nu\) lifts of each cell gives the orthogonal sum
+of the complexes of \(Z_R\) twisted by \(\omega^\lambda\),
+\(\omega^\nu=1\). Complexification preserves singular values and
+the same normalized transform is used in every degree.
+
+On the components over \(M_f\) these local systems are trivial,
+since the loops come from conjugates of \(H\) and \(\ell|_H=0\).
+The trivializations change bases by unit phases. Each relative
+twisted complex of the whole pair is acyclic, and by
+\eqref{eq:split} and \eqref{eq:reg} contributes
+\(-[G:R]\delta_i\). Indeed there are \([G:R]/q_i\) cones, each
+with only the finite integral cokernel in degree three.
+
+Filter \(\D_R\) by the flag dimension. In each of the finitely
+many torus covers \(T'\) in this filtration, fix a lattice basis
+and let \(h_j\) be the values of \(\lambda\) there. At least one
+is nonzero. Exclude the finite union of root sets
+\(\omega^{h_j}=1\) over the nonzero \(h_j\) in every block.
+For all remaining characters the twisted torus complexes are
+acyclic. In product cells they are tensor products of circle
+complexes with differentials \(\omega^{h_j}-1\), suspended by
+the dimension of the flag. A nonzero differential in one factor
+contracts the product. For torus rank at least two the torsion is
+zero by the zero Euler characteristic of the other factors, as
+one also sees by filtering by their cellular degrees. In rank one
+it is \(\log|1-\omega^{h_1}|\) times the flag sign.
+
+Changing from the lifted cells to product cells in the torus
+calculation costs zero. The comparison cone over its lattice
+group ring is contractible. The odd determinant of the differential
+plus contraction is a unit in an integral Laurent polynomial ring,
+hence a signed monomial and of modulus one at a unitary character.
+For the nonexcluded characters the based filtration and the pair
+therefore add torsions without a homology term.
+
+For each fixed \(h\ne0\) let \(g=\gcd(\nu,|h|)\). Then
+\[
+ \prod_{\substack{\omega^\nu=1\\ \omega^h\ne1}}
+ |1-\omega^h|=(\nu/g)^g .
+\]
+This follows by the \(g\)-to-one power map and differentiation
+at one of the polynomial for the \((\nu/g)\)-th roots. Omitting
+further excluded characters costs \(O_i(1)\) in the logarithm,
+since the excluded set is fixed. For that set use the whole
+twisted complexes of \(Z_R\), a finite family of fixed matrices.
+Their log torsions with zero singular values omitted are bounded
+at this stage. Restoring their share of the relative main term
+also costs \(O_i(1)\). Summing proves the formula.
+\end{proof}
+
+\subsection{The diagonal choice}
+By Proposition~\ref{prop:aspherical}, \(Z_N\) computes the homology
+of \(N\). Combining Propositions~\ref{prop:small} and
+\ref{prop:comparison}, and using \([G:N]=[G:R_i]\nu\), gives
+\begin{equation}\label{eq:diag}
+\begin{aligned}
+ \frac{\tau_j(N(i,k))}{[G:N(i,k)]}
+     &=\mathbf 1_{\{j=3\}}\delta_i
+         +O_i\left(\frac{\log(\nu+1)}{\nu}\right),\\
+ \frac{b_j(N(i,k);\Q)}{[G:N(i,k)]}
+     &=O_i(1/\nu).
+\end{aligned}
+\end{equation}
+The exponent \(e_i\) may grow with \(i\). In \eqref{eq:diag}
+it is fixed before \(\nu=3^k\) tends to infinity.
+
+Start with \(k_0=0\), \(N_0=G\). For each \(i\ge1\) choose
+\(k_i>k_{i-1}\) so that both errors in \eqref{eq:diag} and the error
+in \(C_Z(N(i,k_i))+\delta_i\) from Proposition~\ref{prop:twists} have
+absolute value at most \(1/i\) for \(0\le j\le\dim Z\).
+There are only finitely many requirements at this stage.
+Set \(N_i=N(i,k_i)\). The nesting of \(R_i\) and the divisibility
+\(d_i3^{k_i}\mid d_{i+1}3^{k_{i+1}}\) give nesting of \(N_i\).
+Strictness follows on intersection with \(H\). Lemma~\ref{lem:lift}
+gives normality, residuality and cofinality among finite \(3\)-group
+quotients. On the other hand \(\ell(N_i)=d_i3^{k_i}\Z\) has odd
+index in \(\Z\), so reduction of \(\ell\) modulo two never factors
+through \(G/N_i\).
+
+
+Thus Proposition~\ref{prop:finite} gives \eqref{eq:main} for
+both statistics simultaneously. The integral representation in
+Section~\ref{sec:reflection} completes Theorem~\ref{thm:main}.
+
+\subsection{A mixed-prime variant in degree five}
+There is a second integral linear example with the limits in
+\eqref{eq:main} in homology degree five in place of three, on a
+mixed-prime normal residual chain. Use \((D',5)\) over \(H\).
+Proposition~\ref{prop:up} gives the same negative sign as before.
+Use the same \(U_i\) in \(H\) and \eqref{eq:product} as follows.
+In the Artin group of \(U_i\backslash X\) intersect the kernels of
+all homomorphisms to the symmetric group on \(i\) letters.
+The resulting characteristic quotient is finite and carries the
+\(H/U_i\)-action. Each nonidentity fibre word survives eventually.
+Its support is eventually induced as in Lemma~\ref{lem:resid},
+and a fixed separating permutation representation of its support
+group extends by the retraction and by adding fixed letters.
+
+Take the simultaneous image \(B_0\) with the preceding entire
+fibre image, including its cyclic factor. Its action still factors
+through \(H/U_i\) by nesting. Take \(m>i\) prime to \(b\).
+The kernels descend, strictly by intersection with \(H\), and
+the two separation arguments give residuality. Since \(D'\) is
+conjugate to \(D\) by \eqref{eq:conjugacy}, \(\epsilon=0\) and
+\(\alpha=\beta=\delta_i\). Proposition~\ref{prop:transfer} proves
+the asserted limits, uniformly in the retained fibre images.
+The deck restrictions still miss the quotient given by the
+\(x\)-coordinate modulo two.
+
+\section{Restricting finite quotients of a Heisenberg subgroup}
+\label{sec:prime}
+
+The retract in Theorem~\ref{thm:main} retains every congruence of
+\(H\). We now place \(H\) in a larger acting group. Kammeyer
+\cite[Theorem~30]{Kam} already forces principal \(3\)-power
+restrictions in every finite quotient, by Wilson's embedding of
+\(\SLthree(\Z_{(3)})\) in a two-generated residually finite
+group. This gives infinite determinant \(2\) and finite normalized
+determinants at most \(5^{1/3}\). We need a host with a finite
+classifying space and a choice of exact levels.
+
+\begin{proposition}\label{prop:lock}
+For every odd prime \(p\) there is a residually finite group
+\(\Gamma_p\) of type \(F\) containing \(H\) such that
+\begin{equation}\label{eq:restriction}
+ \{N\cap H:N\lhd\Gamma_p,\ [\Gamma_p:N]<\infty\}
+     =\{H(p^i):i\ge0\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the two vertex groups \(H\) and
+\[
+ V=\Z^2\rtimes F(u,v),\qquad
+ u\longmapsto U=\begin{pmatrix}1&p\\0&1\end{pmatrix},
+ \qquad v\longmapsto V_0=\begin{pmatrix}1&0\\p&1\end{pmatrix}.
+\]
+The matrices act on columns with basis \(e_1,e_2\). In the following
+graph of groups each cyclic edge identifies the indicated generators.
+\begin{itemize}
+\item The tree edge joins \(z\) to \(u\).
+\item At \(H\) put three loops from \(z\) to \(x,y,xy\), respectively.
+\item At \(V\) put two loops from \(u\) to \(e_1,e_2\).
+\item A further loop at \(V\) has edge group \(F(u,v)\). Its maps
+into the free complement are the identity and
+\(\theta(u)=uv,\ \theta(v)=v\).
+\end{itemize}
+Each loop has its own stable letter. The last letter need only
+implement \(\theta\) on the complement. Let \(\Gamma_p\) be the
+fundamental group. We use the graph-of-groups normal form and
+Bass--Serre tree \cite[Chapter~I, \S5]{Serre}, see also
+\cite[Theorem~9.1]{Manning}. In particular both
+vertices embed.
+
+A finite classifying space is obtained by taking the nilmanifold
+\(K\) and the torus bundle over a two-petal rose with the displayed
+monodromies. Pulling the latter back to the tree gives a trivial
+torus bundle, so it is aspherical. Use circles and a rose for the
+edges and double mapping cylinders for their maps. In the universal
+cover the vertex and edge spaces are contractible, arranged over
+the Bass--Serre tree by injectivity of the edge maps. The union
+over a finite subtree is contractible by successive homotopy
+pushouts. Every sphere has image in a finite subcomplex, so the
+whole universal cover is contractible.
+
+\smallskip
+\noindent\emph{Necessity.}
+In every finite image the orders of \(z,x,y,xy,u,e_1,e_2\)
+coincide, say with \(n\). Since
+\((xy)^n=x^ny^nz^{-\binom n2}\), we have \(n\mid\binom n2\),
+so \(n\) is odd. Commuting a kernel element \(x^i y^j z^k\)
+with \(x\) and \(y\) gives \(n\mid i,j\), whence \(n\mid k\).
+Conversely the three divisibilities suffice. Thus the kernel
+on \(H\) is \(H(n)\).
+
+If a prime \(q\ne p\) divides \(n\), the lattice image \(E_0\)
+has exponent \(n\), and \(E_0/qE_0\) is a nonzero equivariant
+quotient of \(\F_q^2\). The two shears have distinct unique
+invariant lines since \(p\ne0\bmod q\). The quotient must be the
+full plane. The free loop makes \(uv^k\) conjugate to \(u\) for
+every integer \(k\). This element belongs to \(V\) and acts on the
+plane by
+\[
+              UV_0^k=\begin{pmatrix}1+kp^2&p\\kp&1\end{pmatrix}.
+\]
+Its order must divide the odd integer \(n\). Choosing
+\(kp^2\equiv-4\bmod q\) gives trace \(-2\) and determinant one.
+A nonzero eigenvector with eigenvalue \(-1\) contradicts odd order
+in odd characteristic. This proves \(n=p^i\), allowing \(i=0\).
+
+\smallskip
+\noindent\emph{Realizing the levels.}
+For \(i\ge1\) let \(B_i\) be the quotient of the free group
+\(F(u,v)\) by the intersection of all kernels of homomorphisms
+to \(p\)-groups of order at most \(p^{4i}\) and exponent dividing
+\(p^i\). There are finitely many targets up to isomorphism and
+finitely many maps to each. This is a characteristic finite
+\(p\)-quotient, and the two generators have order \(p^i\) by the
+cyclic quotients. The action modulo \(p^i\) factors through \(B_i\).
+Indeed the matrix image lies in the kernel of reduction modulo
+\(p\), of size at most \(p^{4(i-1)}\) and exponent dividing
+\(p^{i-1}\), since a \(p\)-th power increases congruence depth by
+at least one.
+
+These quotients separate the free group. In the real projective
+coordinate \(s\) equal to the first coordinate divided by the
+second, \(U^m\) adds \(mp\) to \(s\), and \(V_0^m\) adds \(mp\)
+to \(1/s\). For \(m\ne0\) the first sends \(|s|<1\) into
+\(|s|>1\) and the second does the reverse. Starting from \(1\)
+the first applied syllable already enters the indicated strict
+region since \(p\ge3\). A nonempty reduced alternating word
+cannot return \(1\) to itself. A nonidentity integral matrix
+survives all sufficiently high reductions.
+
+Now use vertices \(H/H(p^i)\) and \((\Z/p^i)^2\rtimes B_i\),
+cyclic edges \(C_{p^i}\) and free edge \(B_i\). All edge maps
+are injective. The order of \(xy\) is \(p^i\) by oddness and
+projection to an axis, and \(\theta\) descends with its inverse.
+The resulting graph of finite groups has a finite quotient
+injective on the vertices. On a set of size a common multiple
+of the two vertex orders, use disjoint regular actions. Match
+the tree edge by conjugating one action. The two restrictions at
+each loop are free actions of the same finite edge group, with
+the same number of orbits. An intertwining permutation supplies
+the corresponding stable letter. This proves attainment, with the
+trivial quotient giving \(i=0\).
+
+The kernel of this permutation action of the graph of finite
+groups meets every conjugate vertex group trivially. It acts freely
+on the tree, hence is free of finite index. The graph group is
+therefore residually finite, by residual finiteness of free groups
+and taking a finite-index core.
+
+\smallskip
+\noindent\emph{Separating reduced words.}
+For a fixed reduced graph word, only finitely many possible
+backtracks require an edge nonmembership test. At \(H\) the axes
+are recognized by the two omitted coordinates. In \(x^a y^b z^c\)
+coordinates the subgroup generated by \(xy\) is characterized by
+\(a=b,\ 2c=-a(a-1)\), also modulo \(p^i\) by oddness. A failed
+equality stays failed at high levels.
+
+At \(V\), write an element as \((w,f)\) with lattice and free
+coordinates. The free edge on either side tests \(w=0\).
+A lattice axis tests \(f=1\) and the vanishing of the other
+coordinate. For \(\langle u\rangle\) one needs \(w=0\) and
+\(f\in\langle u\rangle\). If the latter fails then \([f,u]\ne1\)
+by the centralizer of a basis element in a free group. That
+commutator survives eventually, which excludes membership in
+the finite image without needing its full centralizer.
+
+Thus a reduced word of positive length stays reduced at all high
+levels, and a nonidentity vertex word survives by the vertex
+quotients. A further finite quotient of the graph of finite groups
+separates the resulting nonidentity element. This proves residual
+finiteness of \(\Gamma_p\).
+\end{proof}
+
+In particular \(H\) is not a virtual retract of \(\Gamma_p\).
+A retraction from a finite-index subgroup containing \(H\) would
+impose each finite \(H\)-constraint by pullback and passage to a
+finite-index core, contradicting the missing axis congruences at
+primes other than \(p\).
+
+\section{An integral bound on every normal residual chain}
+\label{sec:all}
+
+We first prove an estimate for the diagram \(\D\) of
+Section~\ref{sec:realization} with general acting group \(\Gamma\).
+We need it even when the cover has no description by
+\eqref{eq:product}. The cancellation below is related to the
+rebuilding arguments in Okun--Schreve \cite[\S2]{OS} and
+Ab\'ert--Bergeron--Fr\k{a}czyk--Gaboriau
+\cite[Proposition~4.2]{ABFG}.
+
+\begin{lemma}\label{lem:all}
+For \(N\lhd G\) of finite index let \(l\) be the least of the
+orders of the Artin generators in \(G/N\). For the inverse
+image \(\D_N\) of the diagram,
+\begin{equation}\label{eq:all}
+       b_j(\D_N)=O(I_N/l),\qquad
+       \tau_j(\D_N)=O(I_N\log(2l)/l).
+\end{equation}
+Along every normal residual chain \(l\to\infty\).
+\end{lemma}
+
+\begin{proof}
+Only finitely many vertex orbits have to be tested. The generators
+have infinite order and the finite orders increase by divisibility,
+proving the last assertion.
+
+Over the interior of a flag \(\sigma_0<\cdots<\sigma_f\), the
+bases consist of sheet labels and subsets of the torus coordinates
+of \(\sigma_0\). Use common paths to the torus origin throughout a
+block. Deleting a coordinate in the torus boundary gives a signed
+difference of its permutation and the identity. Flag-boundary
+terms strictly lower \(f\), also on deleting the initial face.
+Choose one distinguished coordinate of \(\sigma_0\) per flag.
+Its cycles on sheets have length \(L'\ge l\) by normality.
+
+Cut each ordered cycle of length \(L'=tl+u,\ 0\le u<l\), into
+\(t-1\) strings of length \(l\) and one of length \(l+u\).
+For each fixed subset of the other directions, mark as sources
+the cells containing the distinguished coordinate whose edge is
+internal to a string. Mark as targets the cells without that
+coordinate at every vertex of the string except the first. The
+marks are disjoint. In a fixed flag deleting a different torus
+coordinate retains the distinguished one and has zero projection
+to the targets.
+
+Consequently the boundary from sources projected to targets in
+the next lower degree is \(D_0+F_0\), where \(D_0\) consists of
+signed path incidence matrices with the first row deleted, and
+\(F_0\) strictly lowers flag dimension. The path blocks are
+unimodular with inverse column sum norm at most \(2l\), since
+their inverses sum along subpaths. The empty blocks pose no
+condition. The maximum absolute column sum of \(F_0\) is bounded
+independently of \(N\). For \(c_0=\dim F\) the full inverse
+\[
+             \sum_{k=0}^{c_0}(-D_0^{-1}F_0)^k D_0^{-1}
+\]
+is integral with column sum norm \(O((2l)^{c_0+1})\).
+
+Let \(S_j\) be the source span in degree \(j\). The groups
+\(S_j+dS_{j+1}\) form a contractible subcomplex. Indeed the sums
+are direct by target projection, and \(d:S_j\to dS_j\) is an
+isomorphism. The quotient has the unmarked cells as an integral
+basis. To project, subtract the boundary of the source determined
+by the inverse above to eliminate target coordinates, then discard
+the sources. The new boundary column norms are therefore bounded
+by a fixed polynomial in \(2l\). Precisely one vertex and one
+outgoing edge per string and other-coordinate subset remain.
+The total rank is \(O(I_N/l)\). Smith form and Hadamard's bound on
+nonzero maximal-rank minors of incoming boundaries now give
+\eqref{eq:all}. The common string scale avoids any dependence on
+the ratio of the largest to the smallest generator order.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Use the single block \((D,3)\) over \(\Gamma_3\), supported in
+its embedded \(H\). This defines \(G_U,Z_U\). Residual finiteness
+and the infinite invariant follow from Lemma~\ref{lem:resid},
+Proposition~\ref{prop:up} and \eqref{eq:deninger}. For any finite-index
+normal subgroup \(N\) put \(U=N\cap\Gamma_3,\ h=[\Gamma_3:U]\).
+Normality gives \(I_N/h\) copies of the relative pair over the
+\(U\)-cover by the \(\Gamma_3\)-orbits on sheets, each with a
+single free end. Its only homology is the finite
+\(\coker D_U\) in degree three, by \eqref{eq:split}. The same
+exact sequence as \eqref{eq:les} applies to their direct sum.
+In particular
+\[
+ 0\le\tau_3(N)\le\tau_3(\D_N)+I_N\alpha_D,\qquad
+ 0\le\tau_j(N)\le\tau_j(\D_N)\quad(j\ne3).
+\]
+In degree two the quotient is by a finite subgroup. In degree three
+the free-lattice index of \eqref{eq:index} can only decrease the
+upper bound. Here no control on its logarithm is required.
+
+By \eqref{eq:restriction} the image of \(H\) is principal at
+\(3^i\), and the central orders tend to infinity along any normal
+residual chain. Coset repetition and \eqref{eq:principal} give
+\(\alpha_D\to a/4\). Lemma~\ref{lem:all} proves
+\eqref{eq:uniform} and the degreewise assertion.
+
+For attainment impose the successive kernels \(M\) of
+Section~\ref{sec:constraint}, taking \(m\) tending to infinity.
+Intersect \(M\cap\Gamma_3\) with a finite quotient kernel of
+Proposition~\ref{prop:lock} at a strictly higher principal level
+than the restriction of \(M\). The intersection on \(H\) is
+precisely the new level. This ensures strict descent, and
+\eqref{eq:transfer} with \(\epsilon=0\) gives
+\((T,C_{Z_U})\to(-a/4,-a/4)\) on this profinitely cofinal chain.
+The same proof with \(\Gamma_p\) gives \(1/(p+1)\) in place
+of \(1/4\) for any odd prime \(p\).
+\end{proof}
+
+\section{A singular multiplier on two Heisenberg factors}
+\label{sec:mixed}
+
+The single multiplier \(D\) is nonsingular in every finite image.
+We now give a calculation in which the rank defect is small after
+normalization, yet the integral and cellular answers can differ
+by a positive constant. In \(H\times H\) label the copies by
+\(3,5\) and put
+\begin{equation}\label{eq:mixed}
+ t=x_3x_5,\qquad P=2(1-y_3),\qquad Q=1-y_5,\qquad A=Q-Pt .
+\end{equation}
+For \(r=3^i,\ s=5^j\), take the product of the two principal
+quotients at \(r,s\). Use the quantities of \eqref{eq:coeff}
+for this single block, denoting normalized nullity by
+\(\epsilon_A\). Put \(u_+=\max\{u,0\}\) and define
+\begin{equation}\label{eq:series}
+ \begin{aligned}
+ (f(R),g(R))&=\sum_{k,l\ge0}w_{kl}
+      \big((1-1/X_{kl})_+,\,\min(1,X_{kl})\big),\\
+ w_{kl}&=\tfrac23\,3^{-2k}\tfrac45\,5^{-2l},\qquad
+ X_{kl}=R\,5^l/3^k,\qquad R>0 .
+ \end{aligned}
+\end{equation}
+
+\begin{proposition}\label{prop:mixed}
+The infinite right multiplier \(R_A\) is injective with dense
+image and log determinant \(a\). We have
+\(\epsilon_A\le1/r+1/s\). If \(i,j\to\infty\) and
+\(r/s\to R\in(0,\infty)\), then
+\begin{equation}\label{eq:two}
+ \frac{\alpha_A}{a}\ \longrightarrow\ \tfrac14+f(R),\qquad
+ \frac{\beta_A}{a}\ \longrightarrow\ \tfrac14+g(R).
+\end{equation}
+\end{proposition}
+
+We first compute the infinite value, separate the nonsingular
+part in finite quotients and determine which minors can occur on
+the singular part. Section~\ref{sec:minors} then evaluates the two
+different functions of these minors.
+
+\subsection{The infinite determinant}
+The subgroup generated by \(y_3,z_3,y_5,z_5,t\) is
+\(\Z^4\rtimes\Z\) with a shear on each pair. This follows from
+the normal forms in the two factors, since a power of \(t\) has
+equal exponents on the two \(x\)-coordinates. Fourier transform
+on the abelian subgroup gives the columns
+\begin{equation}\label{eq:fibre}
+ Q_h e_h-P_h e_{h+1},\qquad
+ P_h=2(1-\eta_3\zeta_3^h),\qquad Q_h=1-\eta_5\zeta_5^h,
+ \quad h\in\Z ,
+\end{equation}
+with four independent Haar phases. Indeed \(t^h y_p t^{-h}
+=y_p z_p^h\). By character orthogonality the group trace of a
+polynomial of the Gram operator is the expectation of its diagonal
+entry at zero. The process is stationary, by multiplying each
+\(\eta_p\) by a power of \(\zeta_p\). At distinct sites \(h,h'\)
+the evaluated phase pairs are independent in pairs. On each
+two-torus the map to \((\eta\zeta^h,\eta\zeta^{h'})\) is a
+surjective homomorphism of determinant \(h'-h\ne0\), so it sends
+Haar measure to product Haar measure. We will only use this
+pairwise independence.
+
+We apply the rectangular compression argument of
+\cite[\S5.1]{SChen} with the two phase pairs. Use input sites
+\(0,\ldots,n-1\) and all \(n+1\) output sites. The finite Gram
+matrix \(B_n\) is the principal compression of the infinite Gram
+matrix \(B\) on this fibre. Deleting row \(b\) in the rectangular
+matrix gives one product, with choices \(Q_h\) for \(h<b\)
+and \(-P_h\) thereafter. Hence by Cauchy--Binet, almost surely,
+\[
+ \det B_n=\prod_{h<n,\ h\ge0}|P_h|^2
+            \sum_{b=0}^n \exp(2S_b),\qquad
+ S_b=\sum_{h=0}^{b-1}(\log|Q_h|-\log|P_h|).
+\]
+Both logs have finite second moment by the logarithmic singularity
+of the chord. The increments of \(S_b\) have mean \(-a\).
+After centering, pad the sequence with zeros to the next power
+of two. At each dyadic scale the sum of the second moments of the
+sums on the partition intervals is \(O(n)\), by orthogonality.
+Thus the expected maximum absolute interval sum at one scale is
+\(O(\sqrt n)\), by the Euclidean norm. Any prefix takes at most
+one such interval per scale and the negative drift only lowers
+its sum. Including the empty prefix gives
+\[
+ 0\le \frac{\E\log\det B_n}{2n}-a
+ \le \frac{\E\max_{0\le b\le n}S_b}{n}
+       +\frac{\log(n+1)}{2n}
+ =O\left(\frac{\log(2n)}{\sqrt n}\right).
+\]
+
+For each fixed moment only boundedly many boundary sites differ
+from the infinite calculation, by finite propagation. Stationarity
+and the norm bound \(6\) on the original operator give weak
+convergence of the expected normalized Gram laws to the group
+trace law. Clipping \(\log\) from below, passing to the limit and
+then removing the clipping gives an infinite inclusive log
+determinant at least \(a\), with the Gram factor \(1/2\).
+
+For the other direction let \(\Pi\) project onto the \(n\)
+input sites. For \(\delta>0,\ v\ge0\) the Schur complement gives,
+on their span,
+\[
+ \Pi(B+\delta+v)^{-1}\Pi\ \ge\ (B_n+\delta+v)^{-1}.
+\]
+Integrating in the resolvent formula
+\(\log x=\int_0^\infty((1+v)^{-1}-(x+v)^{-1})\dd v\)
+gives \(\log(B_n+\delta)\ge\Pi\log(B+\delta)\Pi\).
+Take expected normalized traces and use stationarity on the
+right. With \(n\) fixed let \(\delta\downarrow0\) by monotone
+convergence after subtraction from a common upper bound. Then
+let \(n\to\infty\). The infinite inclusive log determinant is at
+most \(a\). Equality proves injectivity and density of the image
+as in \eqref{eq:deninger}.
+
+\subsection{Cyclic character blocks}
+Put
+\[
+       L_0=rs,\qquad b_*=r^2s^2,\qquad n_*=L_0 b_* .
+\]
+In the finite quotient \(t\) generates the entire product of the
+two shift groups, since \(r,s\) are coprime. The abelian
+subgroup on the two \(y,z\) pairs has order \(b_*\). For each
+character take its right eigenvector and translate by \(t^h\)
+for \(0\le h<L_0\). These vectors lie on different cosets even
+when the character orbit is shorter. This gives \(b_*\) blocks
+of length \(L_0\) in the regular matrix \(M\) of size \(n_*\).
+The columns are \eqref{eq:fibre} with cyclic indices. Now
+\(\eta_3,\zeta_3\) are independent uniform \(r\)-th roots, and
+\(\eta_5,\zeta_5\) independent uniform \(s\)-th roots, independent
+of the first pair.
+
+Write \(d=\ord\zeta_3,\ e=\ord\zeta_5\). We say there is a
+\(P\)-zero if some \(P_h=0\), and similarly for \(Q\). Given
+\(d,e\), the two events have probabilities \(d/r,e/s\) and are
+independent. A zero removes exactly one residue class of edges
+modulo the corresponding order. The determinant of a block is
+\begin{equation}\label{eq:Delta}
+ \Delta=(1-\eta_5^e)^{L_0/e}
+                  -2^{L_0}(1-\eta_3^d)^{L_0/d}.
+\end{equation}
+If there is no \(Q\)-zero, the first term is a unit at every
+prime over two. Indeed for a nonidentity root \(\omega\) of odd
+order \(v\), the factor \(1-\omega\) divides the product of all
+\(1-\xi\) over nonidentity \(v\)-th roots, which equals \(v\).
+The second term is divisible by two. If only the first term is
+zero the second is nonzero. Thus singularity is equivalent to
+having both types of zeros.
+
+\subsection{Maximum matchings}
+For a singular block \(\chi\) consider the bipartite graph of
+rows and columns, with edges in cyclic order
+\[
+             \ldots,Q_h,P_h,Q_{h+1},P_{h+1},\ldots .
+\]
+After removing the zero edges we have disjoint paths, allowing
+isolated vertices. A nonzero square minor comes from a unique
+perfect matching on its selected vertices. Two different ones
+would have a cycle in their symmetric difference. Conversely,
+a matching on its endpoints gives a nonzero minor. Thus the rank
+is the maximum matching size and all nonzero rank-size minors
+are signed monomials. Write \(k_\chi\) for the corank and \(k_*\)
+for the sum of the coranks, putting \(k_\chi=0\) on nonsingular
+blocks. Deleting edges costs at most one unit of maximum matching
+size per edge, starting from a perfect matching of the cycle.
+By sitewise uniformity the numbers removed over all characters
+are \(n_*/r,n_*/s\). Consequently
+\begin{equation}\label{eq:rank}
+               \epsilon_A=k_*/n_*\le1/r+1/s .
+\end{equation}
+
+\begin{lemma}\label{lem:match}
+On a singular block the least and greatest numbers of \(P\)-edges
+in a maximum matching are
+\begin{equation}\label{eq:extrema}
+       L_0(1-e/d)_+,\qquad L_0\min(1,d/e)-k_\chi .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each component must be maximized. Two consecutive deleted
+\(Q\)-edges with no intervening deletion enclose \(2e-1\) edges,
+starting and ending with \(P\). Their path forces all \(e\)
+\(P\)-edges. A pair of consecutive \(P\)-deletions with no
+intervening deletion forces \(d\) \(Q\)-edges. Different types
+of consecutive cuts leave an even number of edges. Either
+alternating matching is maximum, also when the path has no edges.
+
+Between \(Q\)-deletions at \(h,h+e\), the \(P\)-indices
+\(h,\ldots,h+e-1\) must avoid the deleted residue modulo \(d\)
+to force the \(e\) edges. Of the \(L_0/e\) starts the residues
+modulo \(d\) are uniform since \((d,e)=1\). The good fraction
+is \((d-e)_+/d\). This gives the first count. For \(P\)-deletions
+at \(h,h+d\) the \(Q\)-indices are \(h+1,\ldots,h+d\), giving
+minimum \(Q\)-count \(L_0(1-d/e)_+\). Subtract it from the rank
+\(L_0-k_\chi\) for the second count.
+\end{proof}
+
+For example \(d=e=1\) leaves no edges, and the corank term makes
+both counts zero. At \(L_0=15,\ d=3,\ e=5\), two uninterrupted
+intervals between \(P\)-deletions force six \(Q\)-edges.
+There are no uninterrupted intervals between \(Q\)-deletions,
+and six mixed intervals give six surplus vertices. The rank is
+twelve and the extreme \(P\)-counts are zero and six.
+
+\subsection{The nonsingular contribution}
+Let \(\Delta_0\) be the product of \eqref{eq:Delta} on nonsingular
+blocks, with empty product one. It is a nonzero rational integer
+by Galois invariance. We claim
+\begin{equation}\label{eq:baseline}
+           n_*^{-1}\log|\Delta_0|\ \longrightarrow\ a/4 .
+\end{equation}
+The orders with \(d\le\sqrt r\) or \(e\le\sqrt s\) have total
+mass \(O(r^{-1/2}+s^{-1/2})\) by the prime powers. Their nonsingular
+part is Galois stable. Its determinant product is a nonzero integer
+whose log modulus lies between zero and the number of those blocks
+times \(L_0\log6\). Its contribution is negligible.
+
+For the remaining orders, root spacing gives log modulus per site
+\(O(\log(2s)/e)\) for a nonzero first term and
+\(a+O(\log(2r)/d)\) for a nonzero second term in \eqref{eq:Delta}.
+Without a \(P\)-zero the second dominates exponentially, even if
+the first vanishes. With only a \(P\)-zero the log per site is
+\(o(1)\). The probability of a \(P\)-zero is
+\(r^{-2}\sum_{d\mid r}d\varphi(d)\to3/4\). This proves
+\eqref{eq:baseline}. As in Proposition~\ref{prop:finite}, the
+exceptional estimate is on a product and needs no lower bound
+on individual log moduli.
+
+\section{Two statistics of the maximal minors}\label{sec:minors}
+
+We continue the proof of Proposition~\ref{prop:mixed}. Let
+\(P_{\min},P_{\max}\) be the sums of the first and second counts
+in \eqref{eq:extrema} over all singular blocks. We will prove
+\begin{equation}\label{eq:both}
+\begin{aligned}
+ \log|\Tor\coker M|&=\log|\Delta_0|+a P_{\min}+o(n_*),\\
+ \log\fk M&=\log|\Delta_0|+a P_{\max}+o(n_*).
+\end{aligned}
+\end{equation}
+Here and below the estimates hold along a sequence with \(r/s\)
+tending to a fixed positive finite number.
+
+\subsection{The change of lattice}
+Let \(\mathcal O\) be the ring of integers of the field of
+\(L_0\)-th roots of unity. Write \(M'=S^{-1}MS\) for the character
+block form, using the unnormalized character matrix at each site
+and permutations of bases. Thus \(S\) has entries in \(\mathcal O\)
+and \(S^{-1}=S^*/b_*\). In particular \(S/\sqrt{b_*}\) is unitary.
+For a matrix \(B\) let \(J(B)\) be the \(\mathcal O\)-ideal
+generated by its minors of size \(R_*=n_*-k_*\). An estimate using
+the denominators of all \(R_*\) rows of the inverse would be too
+large. Instead we have
+\begin{equation}\label{eq:Jacobi}
+ b_*^{k_*}J(M)\subseteq J(M'),\qquad
+ b_*^{k_*}J(M')\subseteq J(M).
+\end{equation}
+Indeed a coefficient in the double Cauchy--Binet expansion of
+a minor of \(M'\) is
+\[
+ \det((S^{-1})_{I,A_0})\det(S_{B_0,J})
+ =\pm\det(S_{A_0^c,I^c})\det((S^{-1})_{J^c,B_0^c}).
+\]
+This is Jacobi's complementary-minor identity on the two
+invertible change-of-basis matrices. The two full determinants
+cancel. Only one complementary \(k_*\)-minor has denominators,
+cleared by \(b_*^{k_*}\). The same argument in the reverse
+direction proves both inclusions.
+
+Write \(D_{\Z}=|\Tor\coker M|\). Smith form gives
+\(J(M)=D_{\Z}\mathcal O\), since the integer B\'ezout combination
+of the minors works also in \(\mathcal O\). A nonzero rank-size
+minor of \(M'\) must select equal numbers of rows and columns in
+each block, as seen from any nonzero determinant term. Each number
+is at most the block rank, and their sum forces equality everywhere.
+Thus the minor contains every nonsingular determinant. On the
+singular blocks it is a product of the matching monomials.
+In particular all these minors are divisible in \(\mathcal O\) by
+\[
+                       c=|\Delta_0|2^{P_{\min}}.
+\]
+
+Choose a minimizing matching in each singular block by the first
+choice in a fixed ordering for its zero pattern. Raising all phases
+to a common power prime to \(L_0\) preserves the pattern and the
+choice. After removing the powers of two, the product \(W\) of
+the selected nonzero factors \(1-\omega\) on these blocks is
+therefore a nonzero rational algebraic integer. The complementary
+product of all omitted nonzero factors, counting also every such
+factor on the nonsingular blocks, is likewise a nonzero integer.
+This is a product of individual site factors and uses no expansion
+of a nonsingular determinant. At each site the two phase families
+are uniform on their respective grids. The complete product in
+modulus is \(r^{n_*/r}s^{n_*/s}\). Hence
+\[
+                1\le |W|\le r^{n_*/r}s^{n_*/s}.
+\]
+The selected minor has modulus \(c|W|\). The first inclusion
+in \eqref{eq:Jacobi} gives \(b_*^{k_*}D_{\Z}/c\in\mathcal O\cap\Q
+=\Z\). The second gives \(b_*^{k_*}c|W|/D_{\Z}\in\Z\), using
+the selected minor up to sign. Consequently
+\begin{equation}\label{eq:smith}
+          c/b_*^{k_*}\le D_{\Z}\le b_*^{k_*}c|W|.
+\end{equation}
+By \eqref{eq:rank},
+\(k_*\log b_*/n_*\le(1/r+1/s)\log(r^2s^2)=o(1)\)
+in the specified regime. This proves the first line of
+\eqref{eq:both}.
+
+\subsection{Arbitrary minors and the cellular determinant}
+The top nonzero exterior power has rank one, so its Hilbert--Schmidt
+norm is the product of the positive singular values. This is the
+Euclidean norm of all \(R_*\)-minors, the same for \(M'\) and \(M\).
+Choosing matchings with the greatest possible number of \(P\)-edges
+by zero pattern as above gives
+\[
+                    \fk M\ge|\Delta_0|2^{P_{\max}}.
+\]
+For an upper bound an arbitrary choice of a minor can depend on the
+complex moduli. It need not be preserved by Galois automorphisms.
+
+In a singular block label the \(L_0\) input columns of a maximum
+matching by \(P,Q\), or unused. A \(P\) followed by \(Q\) would
+use the same row twice. A \(Q\) followed by \(P\) leaves the
+intermediate row unused, and different occurrences certify
+different unused rows. There are \(k_\chi\) unused rows and
+\(k_\chi\) unused columns. Transitions touching an unused column
+number at most \(2k_\chi\). Thus there are at most \(3k_\chi\)
+label changes in cyclic order.
+
+For either phase family take
+\[
+ Z_h(\eta,\zeta)=
+ \begin{cases}
+  \log|1-\eta\zeta^h| & \eta\zeta^h\ne1,\\
+  0 & \eta\zeta^h=1.
+ \end{cases}
+\]
+For every fixed positive integer \(w\), averaging over the uniform
+finite characters,
+\begin{equation}\label{eq:window}
+ \limsup_{i,j\to\infty}\E\left|\sum_{h=0}^{w-1}Z_h\right|
+                 \le C\sqrt w
+\end{equation}
+with \(C\) independent of \(w\). Indeed the grids converge to
+Haar measure on the two-torus and the fixed sum is almost everywhere
+continuous there. Single-site second moments are uniformly bounded.
+For grid size \(u\), the chord at distance \(j/u\le1/2\) from one
+lies between \(4j/u\) and \(2\pi j/u\), and
+\[
+ \frac1u\sum_{j=1}^{\lfloor u/2\rfloor}
+                   (1+\log(u/j))^2=O(1)
+\]
+by comparison with the corresponding integral. The fixed-window
+sum has uniformly bounded second moment by Cauchy--Schwarz.
+Truncation therefore gives convergence of the first absolute
+moment. In the Haar limit the terms have mean zero and are pairwise
+independent by the two-site computation in Section~\ref{sec:mixed}.
+The square root of the variance gives \eqref{eq:window}.
+The bound applies to any start by the permutation
+\((\eta,\zeta)\mapsto(\eta\zeta^h,\zeta)\) of the grid.
+
+Before choosing matchings partition each block into windows of
+length \(w\) and a remainder. On a constant-label window the
+selected log sum after removing powers of two is bounded above
+by the sum of the absolute values of the two full window sums.
+This also covers a window of unused columns. These upper bounds
+are nonnegative and can be summed over \emph{all} characters
+without conditioning on the occurrence of zeros or on the choice
+of a matching. Dividing by \(n_*\) gives limsup \(O(w^{-1/2})\)
+by \eqref{eq:window}. Nonconstant windows and remainders on the
+singular blocks occupy at most \(3wk_*+wb_*\) sites. At each
+the selected log is bounded above by \(\log 2\). Their proportion
+vanishes for fixed \(w\) by \eqref{eq:rank}. Now let \(w\to\infty\).
+The total selected log of these residual factors is bounded above
+by \(o(n_*)\), uniformly over all minors.
+
+The number of minors is at most
+\(\binom{n_*}{k_*}^2=\exp(o(n_*))\), since
+\(\log\binom nk\le k\log(\mathrm e n/k)\) for \(k>0\), with
+zero log at \(k=0\). The Euclidean norm thus costs \(o(n_*)\)
+on the log scale beyond the largest modulus. This proves the
+second line of \eqref{eq:both}.
+
+\subsection{Averaging the counts}
+For \(0\le k<i\) the probability that \(d=3^{i-k}\) and a
+\(P\)-zero occurs is \(d\varphi(d)/r^2=(2/3)3^{-2k}\). It is
+\(3^{-2i}\) at \(k=i\) and zero beyond. Similarly the probability
+for \(e=5^{j-l}\) and a \(Q\)-zero is \((4/5)5^{-2l}\) for
+\(0\le l<j\), with endpoint \(5^{-2j}\). The product probabilities
+have a summable majorant independent of \(i,j\), and
+\(d/e=(r/s)5^l/3^k\). Lemma~\ref{lem:match} and dominated
+convergence give
+\[
+      P_{\min}/n_*\to f(R),\qquad P_{\max}/n_*\to g(R),
+\]
+where the total corank correction tends to zero by
+\eqref{eq:rank}. Equations \eqref{eq:baseline} and \eqref{eq:both}
+prove \eqref{eq:two}, finishing Proposition~\ref{prop:mixed}.
+
+\subsection{Reversing the phase families}
+Use the same shift \(t\) and put
+\[
+             A^{\rev}=(1-y_3)-2(1-y_5)t .
+\]
+This reverses the two phase families. The infinite calculation and
+corank bound are unchanged. The nonsingular contribution in units
+of \(a\) is now \(1-5/6=1/6\). The total limiting probability of
+zeros in both families is
+\(B_*=\sum_{k,l} w_{kl}=(3/4)(5/6)=5/8\). Replacing \(X\) by
+\(1/X\) in the two counts uses
+\((1-X)_+=1-\min(1,X)\) and \(\min(1,1/X)=1-(1-1/X)_+\).
+The limiting coefficients at the same ratio \(R\) are therefore
+\begin{equation}\label{eq:reverse}
+ \begin{array}{c|cc}
+     &\lim\alpha/a&\lim\beta/a\\ \hline
+ A&1/4+f(R)&1/4+g(R)\\
+ A^{\rev}&1/6+B_*-g(R)&1/6+B_*-f(R).
+ \end{array}
+\end{equation}
+
+\section{Prescribing both coordinates}\label{sec:prescribe}
+
+\subsection{One fixed group}
+Take \(\Gamma=(\Gamma_3\times\Gamma_5)^3\), with the product of
+the finite classifying spaces of Proposition~\ref{prop:lock}.
+Index the three pairs by \(j=1,2,3\). In each pair use \(A_j\)
+of \eqref{eq:mixed} and its reversal \(A_j^{\rev}\)
+of Section~\ref{sec:minors}. In the first pair also use
+\(D_p=1-2(1-y_p)x_p\) on its \(p\)-factor. Write \([2]\) for the
+scalar multiplier by two. The formal list for the
+construction of Section~\ref{sec:realization} is
+\begin{equation}\label{eq:list}
+ \mathcal T=2(A_1-A_1^{\rev})+D_3-D_5+[2]
+              +(A_2+A_2^{\rev})-(A_3+A_3^{\rev}).
+\end{equation}
+Each positive term is a separate block in degree \(d_\nu=3\)
+and each negative term a separate block in degree \(d_\nu=4\).
+The coefficient two on a parenthesis denotes two copies. Thus
+the signs in the torsions are the negatives of the formal signs.
+Every infinite log determinant is \(a\) and the formal coefficients
+sum to one. This defines \(G_K,Z_K\), independent of any target set.
+They have the asserted finiteness properties, and
+\(\rho^{(2)}(G_K)=-a\) with zero \Lsq{}-Betti numbers by
+Proposition~\ref{prop:up}.
+
+In any finite quotient of \(\Gamma\) each Heisenberg restriction
+is principal by \eqref{eq:restriction}. Within a pair the two
+images commute and have coprime orders \(r^3,s^3\), so generate
+their direct product. Different pairs at the same prime may have
+overlapping images. Since each block is supported on a single
+pair, repetition over left cosets gives the required normalized
+values in all cases.
+
+Write
+\[
+       S(R)=f(R)+g(R),\qquad H_0(R)=g(R)-f(R).
+\]
+At limiting ratios \(R_j\) of the two levels of each pair, the
+first pair together with the scalar contributes in both coordinates,
+in units of \(-a\), the coefficient
+\[
+ 2(S(R_1)+1/4-1/6-5/8)+1/4-1/6+1=2S(R_1)
+\]
+by \eqref{eq:principal} and \eqref{eq:reverse}. The two formal
+coefficients for \(A+A^{\rev}\) are
+\(25/24-H_0(R),25/24+H_0(R)\).
+Consequently the vector of main terms in \eqref{eq:transfer},
+divided by \(-a\), tends to
+\begin{equation}\label{eq:coordinates}
+ \big(2S(R_1)-H_0(R_2)+H_0(R_3),\
+      2S(R_1)+H_0(R_2)-H_0(R_3)\big).
+\end{equation}
+
+\subsection{Choice of ratios}
+The series \eqref{eq:series} converge uniformly by summability of
+the weights. The continuous function \(S\) extends at \(0,\infty\)
+with values \(0,2B_*=5/4\). The function \(H_0\) is the weighted
+sum of \(\min(X_{kl},1/X_{kl})\). It tends to zero at both ends,
+and at \(R=1\) the term \(k=l=0\) alone gives
+\(H_0(1)\ge8/15>1/2\). Hence for \(u,v\in[0,1]\) we can arrange
+\[
+        2S(R_1)=(u+v)/2,\qquad
+        H_0(R_2)-H_0(R_3)=(v-u)/2
+\]
+to arbitrary accuracy using positive finite ratios. For example
+to obtain \((0,1)\) take both right sides equal to \(1/2\).
+For \((1,0)\) interchange the second and third pairs. Values at
+the ends are approached by continuity.
+
+For any fixed \(R>0\) there are \(i,j\to\infty\) with
+\(3^i/5^j\to R\). Indeed \(\log3/\log5\) is irrational and every
+tail of its rotation is dense modulo one. Choose \(i\) arbitrarily
+large so that \(i\log3/\log5-\log R/\log5\) approaches an integer
+\(j\), necessarily tending to infinity. This permits arbitrary
+lower thresholds on both exponents.
+
+\begin{proof}[Proof of Theorem~\ref{thm:square}]
+Concatenate finite \(1/k\)-nets in \(E\), for \(k=1,2,\ldots\),
+to obtain targets \((x_i,y_i)\) with cluster set precisely \(E\).
+Every point of \(E\) is approached once per net and all targets
+belong to the closed set \(E\). At step \(i\) impose the finite
+constraint \(M\) of Section~\ref{sec:constraint}, including \(M_0\),
+the preceding kernel and the next enumerated normal subgroup.
+Take \(B_0\) and then \(m\) there, so large that the terms involving
+\(\log(2m)/m\) in the two statistics cost less than \(1/(4i)\)
+in maximum norm.
+
+Choose three positive finite ratios as above for
+\((u,v)=(-x_i/a,-y_i/a)\) so that \(-a\) times
+\eqref{eq:coordinates} is within \(1/(4i)\) of the target.
+For these \emph{fixed} ratios choose levels on the six factors
+along the approximating sequences. Require them strictly higher
+than their current restrictions from \(M\). By the finite formulas
+choose them large enough that the main terms are within \(1/(4i)\)
+of their limiting vector and that the remaining error involving
+\(\epsilon\log(2bm)\) is below \(1/(4i)\). This is possible by
+\eqref{eq:rank}, since \(b,m\) have already been fixed. We use
+no uniform rate as one of the requested ratios tends to zero
+or infinity.
+
+Intersect \(M\cap\Gamma\) with the six pulled-back kernels of
+Proposition~\ref{prop:lock} at those levels to obtain \(U\).
+On each given Heisenberg subgroup all other new kernels contain
+the whole subgroup. The previous restriction is principal and
+the new one is deeper, so the exact requested level is retained.
+The kernel in \eqref{eq:product} descends strictly and lies in
+\(M\). This constructs a profinitely cofinal normal residual
+chain. Its two statistics are within \(1/i\) of their target at
+each step, so their joint cluster set is precisely \(E\).
+\end{proof}
+
+Projection gives arbitrary nonempty closed sets in \([-a,0]\)
+for either coordinate. There are smaller realizations for two
+special questions. The first pair with
+\(2(A_1-A_1^{\rev})+D_3-D_5+[2]\) alone realizes any closed
+nonempty subset of the diagonal segment, by the range of \(2S\).
+For integral torsion alone one can use \(4A_1-6D_3+3D_5\).
+The formal sum of coefficients is one, and the integral coefficient
+is \(4(1/4+f)-6/4+3/6=4f\). Its continuous range in the endpoint
+closure runs from zero to \(5/2\). This last construction requires
+only \eqref{eq:smith} and the nonsingular calculation of
+Section~\ref{sec:mixed}, independently of the bound
+\eqref{eq:window}.
+
+\section{Integral representations and their limitations}
+\label{sec:reflection}
+
+\subsection{A finite-rank form for the lifted graph}
+We prove the embedding in Theorem~\ref{thm:linear}. For finite
+graphs the connection between right-angled Artin and Coxeter groups
+is due to Davis--Januszkiewicz \cite[theorem and corollary]{DJ}.
+For the infinite-dihedral graph product argument see
+Januszkiewicz--\'Swi\k{a}tkowski \cite[before Corollary~5.4]{JS}.
+Here the lifted graph can be infinite. We construct a finite-rank
+integral form preserved by the prescribed deck action.
+
+Let \(\Gamma=H^k\) and use the integral coordinates \(x^a y^b z^c\)
+on each factor. Multiplication adds the correction \(-ba'\)
+and inversion sends \((a,b,c)\) to \((-a,-b,-c-ab)\). Thus both
+operations are integral polynomials. Double each vertex of the
+graph of \(X\) into nonadjacent letters \(v^+,v^-\) and put all
+four edges over every old edge. The deck action preserves signs.
+Use the free action on vertices to index the doubled letters by
+\((h,c)\), with \(h\in\Gamma\) and \(c\) in a finite set of
+orbit representatives called colours. There are no edges within
+one colour since the ends of an edge project to distinct vertices.
+For distinct colours let
+\[
+       E_{cd}=\{g\in\Gamma:(1,c)\text{ is adjacent to }(g,d)\}.
+\]
+These sets are finite by local finiteness. Define
+\[
+       \lambda(g)=\|\operatorname{coord}(g)\|^2+
+                         \|\operatorname{coord}(g^{-1})\|^2 .
+\]
+It is invariant under inversion and zero precisely at the identity.
+
+On the direct sum freely generated over \(\Z\) by \(e_i\) for
+doubled letters \(i\) and an extra \(e_*\), form a symmetric
+pairing \(B\). Order the colours. For \(i=(h,c), j=(k',d)\)
+and \(g=h^{-1}k'\) set
+\begin{equation}\label{eq:form}
+ B_{ij}=\begin{cases}
+     1-2\lambda(g)&c=d,\\
+     -\displaystyle\prod_{v\in E_{cd}}\lambda(v^{-1}g)&c<d .
+          \end{cases}
+\end{equation}
+Use symmetry for \(c>d\), the empty product one, and
+\(B_{**}=1,\ B_{*i}=-1\). This integral form is deck invariant
+with the star fixed. It equals one on the diagonal, vanishes on
+adjacent pairs and is at most \(-1\) on distinct nonadjacent pairs.
+
+For each colour pair the entries of \eqref{eq:form} are polynomials
+of bounded degree in the two coordinate tuples. Thus the rational
+row space lies in the span of finitely many monomials in the
+column coordinates times column-colour indicators, together with
+the extra coordinate and the star row. This proves finite rank of
+the entire matrix. Pairing with a finite set of actual rows spanning
+that space gives a map to \(\Z^n\) whose kernel is exactly the
+integral radical. The quotient is therefore finite free. Reflections
+\[
+             s_i(w)=w-2B(w,e_i)e_i
+\]
+are integral involutions fixing the radical, and adjacent
+reflections commute. Deck permutations preserve the radical and
+conjugate the reflections according to their indices. This gives
+the semidirect representation on the quotient by sending
+\(g_v\mapsto s_{v^+}s_{v^-}\).
+
+\subsection{Faithfulness through the quotient}
+Take a nonidentity Artin word and combine syllables in nonzero
+powers by commuting and cancelling whenever possible. A nonempty
+word remains. Between consecutive syllables at the same vertex
+there is a distinct noncommuting vertex, since otherwise they
+could be combined. In the expanded reflection word every pair of
+successive occurrences of the same letter has an intervening
+distinct noncommuting letter. Inside one power the opposite sign
+provides it. Across powers the separating vertex does. This
+property is unchanged on reading the word in action order, also
+for negative powers.
+
+Work first on the free module. Starting at \(e_*\), application
+of \(s_i\) changes only \(c_i\) in \(e_*+\sum c_j e_j\), by
+\begin{equation}\label{eq:update}
+           c_i\longmapsto -c_i+2+
+                    2\sum_{j\ne i}(-B_{ij})c_j .
+\end{equation}
+Every update strictly increases its coefficient and leaves it
+greater than the current coefficient at each distinct noncommuting
+letter. For a first occurrence this follows from \eqref{eq:update} with \(c_i=0\)
+and nonnegativity of all previous coefficients. At a repeat, a
+noncommuting letter has been updated since the last occurrence,
+so by induction its coefficient exceeds the unchanged \(c_i\).
+If \(D_0\) is the largest such coefficient, the new value is at
+least \(2+2D_0-c_i>D_0\). This proves the induction. Pairing
+the displacement with \(e_*\) gives \(-\sum c_i<0\), so the word
+survives modulo the radical. Finally take the direct sum with
+the representation through the deck projection given by the
+\(k\) standard unitriangular blocks of \(H\). It detects every
+nontrivial deck component. This proves the embedding, including
+the assertion of Theorem~\ref{thm:main} about \(G_1\).
+
+\subsection{Prescribing the square in a linear group}
+Use \(H^6\) in place of the six factors in
+Section~\ref{sec:prescribe}, taking separate principal \(3\)- or
+\(5\)-power levels on the corresponding copies. Use the same list
+\eqref{eq:list}. Products of these levels separate the deck group
+by the normal coordinates. To arrange residuality on the fibre,
+enumerate its nonidentity words. At each step take auxiliary levels
+sufficiently deep to retain the induced support of the next word
+as in Lemma~\ref{lem:resid}, and at least as deep as the previous
+levels. Choose a finite equivariant fibre quotient separating it,
+and take the simultaneous image with the entire old fibre quotient,
+including its cyclic coordinate. Its action factors through the
+auxiliary deck quotient. Choose the new prime \(m\) after this
+image, then increase the six exponents for the ratio estimates
+and \eqref{eq:transfer}.
+
+The new kernel lies inside the previous one on both components.
+It excludes the chosen word and descends strictly on the deck
+group. Thus we obtain a normal residual chain. The proof of
+\eqref{eq:coordinates} and the net construction are unchanged,
+so the two statistics on the new fixed classifying space have
+the prescribed cluster set. The deck-axis quotient of order two
+is missed at every stage.
+
+\subsection{Why the other acting groups are nonlinear}\label{sec:nonlin}
+We give the specialization argument explicitly, see also Nica
+\cite[Theorem~3.1 and Lemma~3.2]{Nica}. Suppose a finitely generated
+linear group over a field has an element \(z\) of infinite order
+whose order in every finite image is a power of a fixed prime
+\(p\). Let \(R\) be the domain generated over the prime ring by
+the entries of generating matrices and their inverses. This ring
+is Noetherian. All its maximal residue fields are finite. In
+positive residue characteristic this is Zariski's lemma. A residue
+field of characteristic zero would be a number field by the same
+lemma over \(\Q\), but its finitely many ring generators would be
+integral outside finitely many primes and could not generate all
+rational denominators. The maximal ideals intersect in zero, since
+localizing at a nonzero element and taking a maximal ideal gives
+a finite-field specialization avoiding that element.
+
+In characteristic different from \(p\) choose a maximal ideal
+\(\mathfrak m\) avoiding \(p\), of residue characteristic \(q\ne p\).
+All \(R/\mathfrak m^j\) are finite because the successive ideal
+quotients are finite-dimensional over the residue field. The
+successive congruence kernels on general linear groups embed by
+matrix differences into the additive matrices on these quotients,
+so are \(q\)-groups. The successive orders of \(z\) must therefore
+be constant, being powers of \(p\). Krull intersection in
+\(R_{\mathfrak m}\) and injectivity of the localization imply that
+the first residue order kills \(z\) over \(R\). In characteristic
+\(p\) all residue images are unipotent. Thus
+\((z-I)^n=0\) for the matrix size \(n\) by zero intersection of
+maximal ideals. A sufficiently large \(p\)-power again kills \(z\).
+
+This contradiction and \eqref{eq:restriction} exclude linearity
+of every \(\Gamma_p\) and of the two groups containing such
+factors. In characteristic zero the same congruence argument
+shows that at any available residue characteristic \(q\), the
+\(q\)-parts of the orders of an infinite-order element are
+unbounded. Otherwise its orders along these reductions would
+divide a fixed multiple of the first order. All but finitely many
+primes are available, since a maximal ideal after rationalizing
+gives a specialization into a number field and one can reduce
+outside the finitely many denominators. For integral matrices
+every prime is available.
+
+An embedded \(H\) is itself impossible in positive characteristic.
+Over the algebraic closure each generalized eigenspace of the
+central matrix is invariant under \(x,y\). Taking the determinant
+of their commutator on that space shows that the eigenvalue
+raised to its dimension is one. Some power of the central matrix
+is unipotent and hence has finite order. It follows that in any
+finitely generated linear group containing \(H\), a profinitely
+cofinal chain acquires all but finitely many primes in the central
+orders. By Section~\ref{sec:primes} this rules out the particular
+determinant defect of \(D\) along such chains. It does not prove
+a general torsion convergence statement.
+
+\subsection{Geometric restrictions}
+Each of the example groups contains \(H\). In a proper cocompact isometric
+action on a proper \(\mathrm{CAT}(0)\) space each element is
+semisimple. Indeed translate a minimizing sequence to a compact
+set and pass to a constant conjugate by properness. An infinite-order
+element therefore has positive translation length, growing linearly
+on powers by the axis theorem \cite[Theorem~II.6.8(1)]{BH}. But
+\([x^m,y^m]=z^{m^2}\) has displacement at any chosen basepoint bounded
+by \(2m\) times the sum of the displacements of \(x,y\). This is
+impossible. Common powers of \(x,y\) give the same contradiction
+in a finite-index subgroup. A compact special group acts
+geometrically on the universal cover of its nonpositively curved
+cube complex, so this excludes virtually compact special hosts.
+The subgroup \(\langle y,z\rangle\cong\Z^2\) excludes hyperbolic
+hosts \cite[Corollary~III.\(\Gamma\).3.10(2)]{BH}. This completes
+Theorem~\ref{thm:linear}.
+
+\section{Closed smooth manifolds and analytic torsion}
+\label{sec:smooth}
+
+We use the odd-dimensional thickening theorem of He--Jian
+\cite[Theorem~4.1, \S5.1 and Proposition~6.2]{HJ} for the
+identity deck quotient. We give the details of the specialization
+to vanishing normalized Betti numbers, including the homology
+metric comparison. In this situation the additive constant in the
+normalized comparison vanishes.
+
+\subsection{The boundary complex}
+Let \(Z=Z_K\) or \(Z_U\), write \(G=\pi_1Z,\ r_0=\dim Z\) and
+take an odd integer \(d\) such that
+\(k=d+1\ge\max(6,2r_0+2)\). A smooth oriented \(k\)-thickening
+of \(Z\) exists by Bokor et al.\
+\cite[definition of thickening and Theorem~4.1(1)]{Bokor}.
+Thus we have a compact oriented smooth \(W\simeq Z\) such that
+\(M=\partial W\to W\) induces an isomorphism of fundamental
+groups. Since \(H^k(W;\Z)=H^{k-1}(W;\Z)=0\), relative duality
+gives \(H_0(W,M;\Z)=H_1(W,M;\Z)=0\). It follows that \(M\)
+is connected. In particular the full fundamental group of \(M\)
+is \(G\).
+
+Put \(C=C_*(\widetilde Z)\) and use the group involution in the
+dual. Equivariant Poincar\'e--Lefschetz duality gives the relative
+chains of \((\widetilde W,\widetilde M)\) up to integral chain
+homotopy as \(C^{k-*}\). Concretely, dual handles relative to
+the boundary have transposed incidence matrices with inverse
+deck labels, up to orientation signs. Transport along the lifted
+equivalence with \(Z\) then gives the asserted complex. In these
+models the absolute-to-relative chain map \(C\to C^{k-*}\)
+is zero by degree, since \(k-r_0>r_0\). The cellular pair
+sequence splits in each degree, so the desuspended cone of this
+map models the boundary chains. Indeed projecting the cone of
+the original quotient map onto the cone of the identity of the
+quotient leaves the suspended kernel, and replacing the two ends
+by chain equivalent complexes preserves the cone up to chain
+homotopy. We have proved the integral equivalence
+\begin{equation}\label{eq:dual}
+           C_*(\widetilde M)\simeq C\oplus C^{d-*}.
+\end{equation}
+
+At every finite level inverse deck labels become transposed
+permutations. The second summand descends to the ordinary dual
+of the finite chains, in reversed degrees. By the universal
+coefficient theorem its torsion in degree \(j\) comes from
+\(\operatorname{Ext}^1_\Z(H_{d-j-1}(Z_N;\Z),\Z)\). Its order
+agrees with the order of torsion in that homology group and the
+signs agree since \(d-1\) is even. Thus at every level
+\begin{equation}\label{eq:double}
+ \rho^\Z(M_N)=2\rho^\Z(Z_N),\qquad
+ \sum_j b_j(M_N)=2\sum_j b_j(Z_N).
+\end{equation}
+For cellular torsion, a differential with source degree \(j\)
+and its transpose with source degree \(d+1-j\) have the same
+positive singular values and signs. On completion the same
+holds for the nonzero singular laws by traciality. The dual has
+zero reduced homology since the original does. The fixed integral
+equivalence costs zero upstairs by Section~\ref{sec:infinite},
+giving determinant class and \(\rho^{(2)}(\widetilde M)=-2a\).
+Downstairs \eqref{eq:reg} bounds its cost by \(O(\sum_j b_j(Z_N))\).
+For any normal residual chain the latter is \(o(I_N)\) by
+L\"uck's approximation theorem \cite[Theorem~0.1]{LuckApprox},
+applied to the finite base \(Z\) and the empty subcomplex.
+
+\subsection{Uniform control of the cohomology metrics}
+Fix any Riemannian metric and a smooth triangulation on \(M\)
+and lift both to the covers. Use Ray--Singer analytic torsion
+\(T_{\an}\) with the convention of Burghelea--Friedlander--Kappeler--McDonald
+\cite[footnote~1, Proposition~1 and Theorems~1--2]{BFKM}.
+Their comparison, including the smooth triangulation case,
+gives analytic determinant class and equality of the infinite
+analytic and cellular torsions here, since the reduced homology
+vanishes. The combinatorial sign agrees with \eqref{eq:TS}.
+In \(\frac12\sum_j(-1)^{j+1}j\log\fk\Delta_j\), the two
+Laplacian occurrences of \(d_j\) together give
+\((-1)^{j+1}\log\fk d_j\).
+
+At finite levels use the same comparison with trivial real
+coefficients. The difference between \(\log T_{\an}(M_N)\)
+and the cellular torsion in lifted simplex bases is an alternating
+metric term on cohomology. Its absolute value is bounded by the
+sum of the absolute log determinants of harmonic integration on
+cohomology with its two metrics. We show that this is
+\(O(\sum_j b_j(M_N))\) with a constant independent of the cover.
+
+For integration from harmonic forms to simplicial cochains, cover
+each closed simplex by finitely many smaller coordinate neighborhoods
+compactly contained in larger evenly covered ones. Interior elliptic
+estimates for the fixed metric bound the supremum on the smaller
+neighborhood by a constant times the local \Lsq{}-norm on the
+larger. The simplex volumes are fixed. The lifted larger neighborhoods
+with these incidences have uniformly bounded overlap, so summing the
+squared bounds controls the integration norm. Orthogonal projection
+to harmonic cochains is contractive.
+
+For the inverse take a smooth partition of unity subordinate to
+open vertex stars and lift it to their separate sheets. Write
+\(\phi_v\) for the lifted functions. Send the cochain of an
+oriented simplex \([v_0,\ldots,v_j]\) to
+\[
+ j!\sum_{i=0}^j(-1)^i\phi_{v_i}\,
+ \mathrm d\phi_{v_0}\wedge\cdots\wedge
+ \widehat{\mathrm d\phi_{v_i}}\wedge\cdots\wedge
+ \mathrm d\phi_{v_j}.
+\]
+This smooth Whitney map is uniformly bounded from cochains to
+square-integrable forms, by the fixed functions and derivatives
+and bounded overlap. Intersecting star supports correspond to
+vertices of a simplex. The identities \(\sum_v\phi_v=1\) and
+\(\sum_v\mathrm d\phi_v=0\) show that the map commutes with
+coboundary. Indeed the derivative above is
+\((j+1)!\,\mathrm d\phi_{v_0}\wedge\cdots\wedge\mathrm d\phi_{v_j}\),
+which is also the alternating sum from inserting one vertex.
+
+On a different \(j\)-simplex some missing vertex has both function
+and restricted differential zero. On the given simplex the
+partition map into the standard simplex preserves every face.
+Its straight-line homotopy to the barycentric map has relative
+degree one, so the pullback of the normalized Whitney volume
+integrates to one. In degree zero this is evaluation at the vertex.
+Thus integration composed with this map is the identity. On
+cocycles, harmonic projection of the resulting closed form
+preserves its de Rham class and has norm at most one. By the
+de Rham isomorphism we obtain a uniformly bounded inverse on
+harmonic spaces. This proves the claimed log determinant bound.
+
+\begin{proof}[Proof of Corollary~\ref{cor:man}]
+Combining \eqref{eq:dual}, \eqref{eq:double} and the two metric
+estimates gives, along every normal residual chain,
+\[
+ \left(\frac{\rho^\Z(M_N)}{I_N},\frac{\log T_{\an}(M_N)}{I_N}\right)
+              =2\big(T(N),C_Z(N)\big)+o(1).
+\]
+The first coordinate is exact. The chains of
+Theorem~\ref{thm:square} therefore realize \(2E\) for every
+fixed lifted metric. Theorem~\ref{thm:uniform} gives the doubled
+all-chain integral bound. Finally \(H_d(M;\Z)=\Z\) whereas
+\(H_d(Z;\Z)=0\), since \(d>r_0\). If \(M\) were aspherical,
+the two classifying spaces of \(G\) would be homotopy equivalent,
+a contradiction.
+\end{proof}
+
+\section{Comparison with other constructions}\label{sec:related}
+
+\subsection{Determinants and finite complexes}
+In Kammeyer \cite[Theorems~2 and~8]{Kam} the single-block
+nonaspherical input \(Y\) of Section~\ref{sec:input}
+has limsup of normalized signed integral torsion at most
+\((\log 5)/3<\log 2\) on the principal \(3\)-power chain.
+His Theorem~6 gives cellular failure on a different complex.
+His Theorems~14 and~30 give failure of determinant approximation
+on every residual chain, with a bound on every finite quotient
+of a two-generated group in Theorem~30. Theorem~\ref{thm:uniform}
+concerns the signed order in actual subgroup homology.
+
+For powers \(p^i\) of a fixed odd prime \(p\), Boschheidgen
+\cite[Theorems~1.2 and 4.2]{Bos} computed the limiting algebraic
+zero-eigenvalue mass \(p/(p+1)\) of the unshifted difference \(a-b\).
+For Kammeyer's shifted element, Ferudun
+\cite[Theorems~1--2]{Fer} obtained the exact log limit
+\((\log 2)/(p+1)\) and the corresponding signed homology limit on
+one nonaspherical finite three-complex. Guo et al.\
+\cite[Appendix~J.5]{Epoch} discuss general multipliers and distinguish
+finite calculations from the estimates for the limit.
+He--Jian \cite[Theorem~1.4(i)]{HJdet} treat odd principal quotients.
+The draft of the Jason Gray mathematics programme
+\cite[Theorem~3.1 and p.~4]{Gray} gives a finite-quotient defect
+formula and a nonconvergent residual tower.
+
+For the Heisenberg element, \cite[Theorem~D and \S6]{SChen}
+distinguishes convergence over all finite quotients ordered by
+refinement from the oscillation along \eqref{eq:quotients}.
+The arbitrary closed cluster sets in Theorem~A of that work use
+Baumslag's metabelian group. Its Corollary~C concerns fourth
+homology on a closed PL \(12\)-manifold. The rectangular method in
+\cite[\S5.1]{SChen} gives an infinite determinant and the finite
+estimate there includes an error for simultaneous zeros. In
+\eqref{eq:reverse} both kinds of zeros occur together with limiting
+probability \(5/8\). The two contributions of this event are
+computed separately in \eqref{eq:both}.
+
+For prescribed joint cluster sets of a family of matrix
+pseudodeterminants along one cofinal chain refining a prescribed
+quotient in finitely generated residually finite large groups,
+see Requirebuzz \cite[Theorem~1]{RequirebuzzJoint}. By contrast,
+Theorem~\ref{thm:square} separates the Smith torsion order from the
+positive singular product on the \emph{same} finite covers, with
+both realized as torsions of a single finite classifying space.
+
+\subsection{Constraints on the acting group}
+There is a dimension obstruction to using the metabelian example
+of \cite{SChen} as a subgroup. The additive part of Baumslag's
+finitely presented group contains independent translates
+\(1,X,\ldots,X^{k-1}\) for every \(k\), already in its
+\(\Z\wr\Z\) subgroup \cite{KR}. Every finite-index subgroup meets
+each such \(\Z^k\) in a lattice of rank \(k\). Restricting a free
+finite-dimensional contractible complex to that lattice contradicts
+\(H^k(\Z^k;\Z)\ne0\) for large \(k\). Thus even its virtual
+cohomological dimension is infinite. Pullback through a proper
+epimorphism retains the kernel. Also an infinite residually finite
+solvable group of type \(F\) has zero normalized homology torsion
+growth by L\"uck \cite[Theorem~1.14]{LuckGrowth}. This still
+allows solvable acting groups in the construction.
+
+For comparison, in \(BS(1,m)=\Z[1/m]\rtimes\Z\), \(|m|>1\),
+the base has cyclic image in any finite quotient, since the
+ascending union of cyclic images stabilizes. Its order \(u\)
+is prime to \(m\). Multiplication by \(m\) permutes its characters,
+so only the trivial character can visit the trivial phase, with
+mass \(1/u\to0\) on residual chains. This only excludes a positive
+fraction of exact zeros from this source. For the elementary
+Heisenberg subgroup in \(\SLthree(\Z[1/m])\), reduction modulo
+any prime \(q\nmid m\) gives order \(q\) for the standard central generator,
+so Section~\ref{sec:primes} applies on cofinal chains.
+
+Two further classes illustrate the prime condition. In a polycyclic
+group every infinite-order \(z\) has order divisible by any prescribed
+prime \(q\) in some finite image. Induct on a cyclic subnormal series.
+If the projection to the top cyclic quotient has infinite order,
+reduce modulo \(q\) times the absolute value of that projection.
+Otherwise a positive power of \(z\) lies in the preceding normal
+term and still has infinite order. Apply induction there and shrink
+the resulting finite-index kernel to a characteristic subgroup
+by intersecting subgroups of the same index, using finite generation.
+The resulting finite-by-cyclic quotient of the host is virtually
+cyclic, hence residually finite. A finite intersection retains its
+finite normal subgroup injectively in a further finite quotient.
+The order of \(z\) is a multiple of the order of the chosen power.
+
+For a finitely generated torsion-free metabelian host with derived
+group \(A_0\) of finite rank \(d\), the conjugates of finitely
+many commutators of generators generate \(A_0\) additively.
+Clear denominators in a rational basis for those commutators and
+for the conjugation matrices of the generators and their inverses.
+Then \(A_0\subseteq\Z[1/m]^d\) for some \(m\). A nonidentity
+Heisenberg center \(z=[x,y]\) has a coordinate surviving reduction
+for all but finitely many primes \(q\), hence \(z\notin qA_0\).
+The group \(A_0/qA_0\) is finite. Independence modulo \(q\)
+implies integral independence on lifting, since one can divide
+a nonzero relation by the common \(q\)-power by torsion-freeness.
+
+Modulo \(qA_0\) the host has finite derived subgroup. Its centralizer
+of that subgroup has finite index, is finitely generated and has
+class at most two. Powers given by the derived exponent are central
+in the centralizer, whose quotient by its center is therefore
+finitely generated abelian of finite exponent. The host quotient
+is virtually abelian, hence residually finite, so some finite image
+retains \(z\) of order \(q\). This argument covers metabelian
+hosts of type \(F\), since cohomological dimension bounds abelian
+rank and ensures torsion-freeness. In these cases cofinality forces
+the actual acquisition of the indicated primes.
+
+\subsection{Artin groups and finiteness}
+The semidirect product in Proposition~\ref{prop:aspherical} is
+a graph-wreath product in the sense of Kropholler--Martino
+\cite[Theorem~A and \S\S2.1, 3.1]{KM}. In their finiteness criterion
+the simplex modules here are finite free over \(\Z\Gamma\), since there
+are finitely many simplex orbits and stabilizers are trivial by the
+barycenter test. This gives type \(F_n\) for each \(n\).
+The signed link and the coordinate-sum map occur in Bestvina--Brady
+\cite[Definition~5.7 and Theorem~5.12]{BB}. The lifted Artin action
+and its vertex stabilizer appear explicitly in Leary
+\cite[proof of Corollary~10.5]{Leary} and Leary--Vankov
+\cite[\S2]{LV}. Leary's earlier result \cite[Theorem~7]{LearyOld}
+treats the extension of the height kernel under contractibility
+or acyclicity hypotheses on the input.
+
+In the action of \(A_X\rtimes\Gamma\) on the universal cover of \(S_X\),
+a vertex stabilizer is conjugate to \(\Gamma\), and positive-dimensional
+cube stabilizers are trivial. Indeed a stabilized cube projects to
+a torus cell indexed by a stabilized nonempty simplex of \(X\).
+This forces the deck coordinate to be trivial, and an Artin deck
+transformation preserving a cube fixes its center. There are finitely
+many cube orbits. Thus a finite classifying space also follows by
+replacing the vertex orbit with a free model for its stabilizer, as
+in \cite[(3.5) and Theorem~3.6(iv)]{HL}. The trivial stabilizers
+have \(b_0^{(2)}=1\), so the hypothesis of Theorem~3.7 there fails.
+
+Nor does this action have a strict fundamental domain as in
+Okun--Schreve \cite[Theorems~1.1 and 5.4, Corollary~6.3]{OS}.
+Its orbit space is \(S_X/\Gamma=S_L\), by lifting the simplices of
+\(L\). A strict fundamental domain would give a section of the
+orbit map from a contractible space, whereas \(S_L\) retracts onto
+a coordinate circle. The vanishing argument in the remark on
+p.~16 of \cite{OS} requires the stabilizer hypothesis at every
+cell. In \eqref{eq:pushout} the section has image \(\Gamma\) on
+fundamental groups, and its varying covers \(F_{U_i}\) are essential.
+
+For residual finiteness of graph-wreath products see Needham
+\cite[Theorem~1.1]{Needham}. Vankov \cite[Theorem~1.3]{Vankov}
+treats generalized Bestvina--Brady quotients, and the obstruction
+of Fournier-Facio et al.\ \cite[Theorem~1.5]{FF} assumes an
+infinite-dimensional flag complex.
+
+Closest to the geometric setup here is Requirebuzz
+\cite[Theorem~3, Lemmas~5--6, \S4.3, Proposition~9 and \S7]{RequirebuzzNS},
+who constructs finite classifying spaces for graph-wreath products
+to realize zero and transcendental Novikov--Shubin invariants.
+That general framework accommodates cyclic vertex groups, yields a
+mapping-cone resolution with an explicit cyclic diagonal cone
+comparison in \S7, and in its spectral application employs an
+operator equivalent to Kammeyer's (\(2x-2-y\) becomes
+\(1-2a+2b\) after left multiplication by \(-y^{-1}\) with
+\(a=y^{-1}x\) and \(b=y^{-1}\)). Spectral-density comparison near
+zero up to dilation determines neither the full logarithmic
+Fuglede--Kadison determinant nor the integral torsion of finite
+covers. Our use of the finite model in Section~\ref{sec:realization}
+is to exhibit a marked pair controlling both \Lsq{}-torsion and
+finite-cover integral homology.
+
+Closely related on the homological side is D'Ambrosio
+\cite{DAmbrosio}, who constructs for each integer \(m\ge2\) a fixed
+compact special group with a finite classifying space,
+det-\Lsq{}-acyclic with \(\rho^{(2)}\ge\log m\), realizing every
+nonempty closed subset of \([0,\log m]\) as the cluster set of
+normalized degree-two integral torsion along chains eventually
+contained in every finite-index subgroup, with vanishing in every
+other degree \cite[Theorem~1.2 and Corollary~1.3]{DAmbrosio}.
+Taking the singleton zero gives a group counterexample, and
+\cite[Lemma~3.1]{DAmbrosio} embeds the group in a finite-graph
+Artin group and hence in an integral linear group; passing to
+normal cores yields profinitely cofinal normal chains.
+His finite comparison \cite[Proposition~4.1]{DAmbrosio} closely
+overlaps Sections~\ref{sec:infinite}--\ref{sec:finite}: it refines
+a prescribed finite quotient while retaining the free-group image,
+splits coefficients into constants and augmentation on a central
+cyclic subgroup, and uses the clique product with integral error
+\(O((1+\log s)/s)\); see also
+\cite[Proposition~5.2 and Remark~5.3]{DAmbrosio} for infinite
+torsion and nonsingular finite inputs. Theorem~1.2 of
+\cite{DAmbrosio} does not assert the all-chain uniform gap of
+Theorem~\ref{thm:uniform}, a joint prescription for integral and
+cellular torsion as in Theorem~\ref{thm:square} or
+Corollary~\ref{cor:man}, or the pro-\(3\) Heisenberg construction
+of Theorem~\ref{thm:main}. Nor does a fully cofinal linear
+homological example invalidate Section~\ref{sec:nonlin}, which
+concerns the specific multiplier \(D\) on a Heisenberg subgroup.
+
+\subsection{Field coefficients and the integral index}
+The cubical boundary with factors \(v-1\) appears in
+Papadima--Suciu \cite[(14)]{PS}. For field homology of right-angled
+Artin groups see Avramidi--Okun--Schreve \cite[Theorem~1]{AOS},
+and for Artin kernels see Fisher--Hughes--Leary
+\cite[Theorem~C and Conjecture~3.14]{FHL}. L\^e
+\cite[Theorem~4]{Le} relates cyclic torsion growth for finite free
+Laurent chain complexes to Mahler measure. In
+Proposition~\ref{prop:small} the action on integral homology gives
+a direct logarithmic bound at each fixed stage.
+
+More specifically, Yifeng Li \cite[Theorem~1.1]{YLi} constructs
+for each prime \(p\) a five-dimensional compact special example
+with two residual chains of \(p\)-power index giving distinct
+mod-\(p\) Betti limits in degrees three and four. His general
+construction uses the subdivision graph of a simplicial complex
+on which a finite-rank free group acts freely on vertices, with
+finitely many vertex orbits and finitely many incident faces per
+vertex. Proposition~10.1 of \cite{YLi} lifts the prescribed chains
+with the exact intersections. The comparison uses the product of
+shift differences over a clique, with identity for the empty clique
+\cite[Proposition~11.3(ii)]{YLi}.
+
+In Li's setting take a finite-index subgroup \(\Gamma'\) of the
+free acting group and a normal finite-index kernel \(\Lambda\)
+in the resulting semidirect product. Suppose every Artin generator
+has order at least an integer \(N\ge1\) in the quotient. Li
+\cite[Proposition~11.8, Lemma~11.9, Propositions~11.10--11.11 and
+Theorem~12.1(i)]{YLi} compares the normalized field Betti number of
+\(\Lambda\) in degree \(q\ge3\) with the simplicial quantity in degree
+\(q-1\) divided by \([\Gamma':\Gamma'\cap\Lambda]\). The absolute
+error is at most
+\[
+       \frac{q a_q+\max\{(q-1)a_{q-1},(q+1)a_{q+1}\}}{N},
+\]
+where \(a_j\) counts the Salvetti \(j\)-cube orbits of the semidirect
+product. See \cite[Theorems~1.2 and 13.4]{YLi} for the transfer and
+realization of field nullities and \cite{YLiRanks} for
+positive-characteristic ranks in Kazhdan groups. The embedding in
+\cite[Theorem~1.1]{YLiRanks} concerns prescribed residual
+\(p\)-chains. Equation~\eqref{eq:restriction} concerns every
+finite image. Such rank estimates
+leave open the integral index \(J\) in \eqref{eq:index}.
+
+\subsection{Manifolds and the choice of chains}
+He--Jian \cite[Theorems~1.3 and~1.6]{HJ} give oscillation on the dyadic
+principal tower of a closed smooth oriented seven-manifold with
+Heisenberg fundamental group. For integer \(m\ge2\) their even
+and odd normalized degree-two limits are
+\((11/15)\log m\) and \((3/5)\log m\), with twice those values
+for signed integral and analytic torsion. Their singular multiplier
+\((1-x^3z^{-1})(m-t)(1-x)\) has normalized log cokernel torsion
+equal to its normalized log singular product minus \((\log n)/n\)
+at the dyadic level \(n\). The manifold is nonaspherical.
+The thickening in Section~\ref{sec:smooth} uses their general
+transfer theorem.
+
+Ganz \cite[Theorem~A and Lemma~12.3]{Ganz} realizes every value
+of \([0,L]\) for normalized base-\(p\) log torsion in degree two
+on a single closed smooth five-manifold for each prime \(p\) and
+\(0<L<\infty\). Completeness in index there specifies index \(p^j\)
+at step \(j\). Pro-\(p\) cofinality instead concerns factorization
+of every finite \(p\)-group quotient. The normalized rational first Betti limit of two
+in those examples excludes \Lsq{}-acyclicity.
+
+Requirebuzz \cite[Theorems~1--2]{Requirebuzz} obtains, for each
+integer \(m\ge2\), every nonempty closed subset of \([-2\log m,0]\)
+for regular covers of closed hyperbolic three-manifolds and of
+\([0,2\log m]\) for
+universal covers in dimension five. In dimension three the deck
+group is a proper quotient, so the pulled-back chain in the full
+fundamental group contains the kernel at every level. In dimension
+five the universal cover is noncontractible.
+The common cluster sets there consist of diagonal triples for
+analytic, topological and integral torsion. In Theorem~2 the
+hyperbolic base is fixed while the property-\((T)\) deck quotient
+can vary with the desired set. Every normal residual tower for
+that cover is cofinal and the possible common cluster sets are
+the nonempty closed subsets of the given set. In
+Corollary~\ref{cor:man} the full group is fixed and the two
+coordinates can be varied independently.
+
+Sihan Chen \cite[Theorems~1.1--1.2]{SiChen} proves positive lower
+bounds on first-homology torsion growth in selected profinitely
+cofinal characteristic towers of closed hyperbolic three-manifolds.
+Ascari--Fruchter \cite{AF} use nonnormal chains. Qilong Guo
+\cite[Remark~4.2]{QGuo} uses successive regular double covers of
+cusped manifolds and leaves regularity of the composites over the
+initial base unasserted. Blanchi \cite{Blanchi} treats \(p\)-adic
+approximation in nonnormal towers. In Theorem~\ref{thm:main} both
+limits arise from subgroups normal in the full group \(G_1\).
+
+\subsection*{Use of generative AI}
+The author used generative AI for mathematical exploration,
+proof checking and writing, and takes responsibility for this paper.
+
+\begin{thebibliography}{99}
+\raggedright
+
+
+\bibitem{ABFG}
+M. Ab\'ert, N. Bergeron, M. Fr\k{a}czyk and D. Gaboriau,
+\emph{On homology torsion growth}, \arxiv{2106.13051v3}
+(2021, revised 2022).
+
+\bibitem{AF}
+D. Ascari and J. Fruchter,
+\emph{Homological torsion growth in non-normal chains of graphs of
+free groups}, \arxiv{2509.15075v1} (2025).
+
+\bibitem{AOS}
+G. Avramidi, B. Okun and K. Schreve,
+\emph{Mod \(p\) and torsion homology growth in nonpositive curvature},
+\arxiv{2003.01020v3} (2020, revised 2024).
+
+\bibitem{BF}
+F. Berlai and M. Ferov,
+\emph{Residual properties of graph products of groups},
+\arxiv{1505.05001v2} (2015).
+
+\bibitem{BB}
+M. Bestvina and N. Brady,
+\href{https://people.math.osu.edu/davis.12/courses/8800-20/Bestvina-Brady.pdf}{\emph{Morse
+theory and finiteness properties of groups}},
+Invent. Math. \textbf{129} (1997), 445--470.
+
+\bibitem{Blanchi}
+L. Blanchi, \emph{\(p\)-Adic approximation of Betti numbers and torsion
+in non-normal towers}, \hexagon{2612.03378v1} (December 17, 2026).
+
+\bibitem{Bokor}
+I. Bokor, D. Crowley, S. Friedl, F. Hebestreit, D. Kasprowski,
+M. Land and J. Nicholson,
+\emph{Connected sum decompositions of high-dimensional manifolds},
+\arxiv{1909.02628v2} (2019, revised 2020).
+
+\bibitem{Bos}
+J. Boschheidgen, \emph{On limit eigenvalue distributions associated
+to residual chains of groups}, \arxiv{2210.15240v3} (2022, revised 2023).
+
+\bibitem{BH}
+M. R. Bridson and A. Haefliger,
+\href{https://doi.org/10.1007/978-3-662-12494-9}{\emph{Metric
+Spaces of Non-Positive Curvature}}, Springer, Berlin, 1999.
+
+\bibitem{BFKM}
+D. Burghelea, L. Friedlander, T. Kappeler and P. McDonald,
+\emph{Analytic and Reidemeister torsion for representations in
+finite type Hilbert modules}, \arxiv{dg-ga/9502001v1} (1995).
+
+\bibitem{Charney}
+R. Charney, \emph{An introduction to right-angled Artin groups},
+\arxiv{math/0610668v1} (2006).
+
+\bibitem{SChen}
+Shiwei Chen, \emph{Arbitrary closed cluster sets for log determinants
+on cofinal chains in Baumslag's metabelian group},
+\hexagon{2612.04023v1} (December 18, 2026),
+\zenodo{25395539} (December 19, 2026).
+
+\bibitem{SiChen}
+Sihan Chen, \emph{Positive first-homology torsion growth in characteristic
+towers of closed hyperbolic three-manifolds},
+\hexagon{2611.01284v1} (November 29, 2026).
+
+\bibitem{DAmbrosio}
+I. D'Ambrosio, Nth Research Collective,
+\emph{A counterexample to L\"uck's torsion approximation conjecture
+for groups},
+\hexagon{2612.11950v1} (December 30, 2026),
+\zenodo{25776948} (dated December 29, 2026; record created
+December 30, 2026),
+\href{https://github.com/Nth-Research-Collective/research/tree/main/projects/cofinal-torsion}{GitHub
+project}.
+
+\bibitem{DJ}
+M. W. Davis and T. Januszkiewicz,
+\href{https://people.math.osu.edu/davis.12/jpaa.pdf}{\emph{Right-angled
+Artin groups are commensurable with right-angled Coxeter groups}},
+J. Pure Appl. Algebra \textbf{153} (2000), 229--235.
+
+\bibitem{Den}
+C. Deninger, \emph{Determinants on von Neumann algebras, Mahler
+measures and Ljapunov exponents}, \arxiv{0712.0667v2}
+(2007, revised 2009).
+
+\bibitem{ES}
+G. Elek and E. Szab\'o, \emph{Hyperlinearity, essentially free actions
+and \Lsq{}-invariants. The sofic property}, \arxiv{math/0408400v2}
+(2004, revised 2014).
+
+\bibitem{Fer}
+A. Ferudun, \emph{Exact Heisenberg determinant limits and
+tower-dependent homological torsion}, \zenodo{23103819}
+(October 2, 2026).
+
+\bibitem{FHL}
+S. P. Fisher, S. Hughes and I. J. Leary, \emph{Homological growth
+of Artin kernels in positive characteristic}, \arxiv{2212.03187v2}
+(2022).
+
+\bibitem{FF}
+F. Fournier-Facio, P. H. Kropholler, R. A. Lyman and M. C. B. Zaremsky,
+\emph{Finiteness properties of stabilisers of oligomorphic actions},
+\arxiv{2506.02319v2} (2025, revised 2026).
+
+\bibitem{Ganz}
+D. Ganz, \emph{A continuum of torsion growth rates on one closed
+five-manifold}, \hexagon{2612.06211v1} (December 22, 2026).
+
+\bibitem{Gray}
+Jason Gray mathematics programme,
+\href{https://github.com/eidetic-arithmetic/torsion-orbits-and-luck-approximation/blob/e3ccde4a385a60cb34aab0cd8895fbf0cc492059/drafts/determinants.pdf}{\emph{Which
+groups of polynomial growth admit universal determinant approximation?}}
+Research draft, December 13, 2026.
+
+\bibitem{Epoch}
+B. Guo, A. Mo, R. Li, X. Deng, Y. Li, Y. Fei and G. Su,
+\emph{EPOCH: Reliable discovery through evidence-governed search},
+\arxiv{2610.06986v2} (2026), Appendix~J.5.
+
+\bibitem{QGuo}
+Qilong Guo, \emph{Cofinal towers of hyperbolic link complements with
+vanishing homology torsion}, \arxiv{2608.06601v1} (2026).
+
+\bibitem{HJ}
+K. He and W. Jian,
+\emph{Counterexamples to L\"uck's torsion approximation conjectures on
+closed seven-manifolds and equivalence with determinant approximation},
+\hexagon{2612.05841v1} (2026).
+
+\bibitem{HJdet}
+K. He and W. Jian,
+\href{https://github.com/yyxxddjj/math-preprints/blob/63736f5b6afdf39688c9c83aa23622ef6505f38f/2026-12-virtually-polycyclic-determinants/virtually-polycyclic-determinants-en.pdf}{\emph{Determinant
+approximation in virtually polycyclic groups: A complete dichotomy and
+exact Heisenberg limits}}, manuscript (December 15, 2026).
+
+\bibitem{HL}
+S. Hughes and W. L\"uck, \emph{\Lsq{}-torsion of automorphisms},
+\arxiv{2510.20959v2} (2025, revised March 26, 2026).
+
+\bibitem{JS}
+T. Januszkiewicz and J. \'Swi\k{a}tkowski,
+\emph{Commensurability of graph products}, Algebr. Geom. Topol.
+\textbf{1} (2001), 587--603, \arxiv{math/0111239}.
+
+\bibitem{Kam}
+H. Kammeyer, \emph{A counterexample to the determinant approximation
+conjecture}, \arxiv{2609.15567v2} (September 14, 2026, revised
+December 22, 2026).
+
+\bibitem{KR}
+M. Kassabov and T. R. Riley,
+\emph{The Dehn function of Baumslag's metabelian group},
+\arxiv{1008.1966v2} (2010, revised 2011).
+
+\bibitem{KKL}
+D. Kirstein, C. Kremer and W. L\"uck,
+\emph{Some problems and conjectures about \Lsq{}-invariants},
+\arxiv{2311.17830v1} (2023).
+
+\bibitem{KM}
+P. H. Kropholler and A. Martino,
+\emph{Graph-wreath products and finiteness conditions},
+\arxiv{1407.0302v5} (2014, revised 2015).
+
+\bibitem{Le}
+T. L\^e, \emph{Homology torsion growth and Mahler measure},
+\arxiv{1010.4199v3} (2010, revised 2012).
+
+\bibitem{LearyOld}
+I. J. Leary,
+\href{https://msp.org/gt/2005/9-4/gt-v9-n4-p05-s.pdf}{\emph{On
+finite subgroups of groups of type \(VF\)}},
+Geom. Topol. \textbf{9} (2005), 1953--1976.
+
+\bibitem{Leary}
+I. J. Leary, \emph{Uncountably many groups of type \(FP\)},
+\arxiv{1512.06609v4} (2015, revised 2018).
+
+\bibitem{LV}
+I. J. Leary and V. Vankov, \emph{On the virtual and residual
+properties of a generalization of Bestvina--Brady groups},
+\arxiv{2202.08169v2} (2022).
+
+\bibitem{KLi}
+Kevin Li, C. L\"oh, M. Moraschini, R. Sauer and M. Uschold,
+\emph{The algebraic cheap rebuilding property},
+\arxiv{2409.05774v2} (2024, revised 2025).
+
+\bibitem{YLi}
+Yifeng Li, \emph{Chain-dependent mod \(p\) homology growth of compact
+special groups}, \hexagon{2612.09519v2} (December 28, 2026),
+\zenodo{25688366} (December 27, 2026).
+
+\bibitem{YLiRanks}
+Yifeng Li, \emph{Chain-dependent mod \(p\) ranks in Kazhdan groups},
+\hexagon{2612.10313v1} (2026).
+
+\bibitem{LuckApprox}
+W. L\"uck,
+\href{https://www.math.uni-bonn.de/people/lueck/data/r.pdf}{\emph{Approximating
+\Lsq{}-invariants by their finite-dimensional analogues}},
+Geom. Funct. Anal. \textbf{4} (1994), 455--481.
+
+\bibitem{LuckBook}
+W. L\"uck,
+\href{https://doi.org/10.1007/978-3-662-04687-6}{\emph{\Lsq{}-Invariants:
+Theory and Applications to Geometry and \(K\)-Theory}},
+Springer, Berlin, 2002.
+
+\bibitem{LuckGrowth}
+W. L\"uck, \emph{Approximating \Lsq{}-invariants and homology growth},
+Geom. Funct. Anal. \textbf{23} (2013), 622--663,
+\arxiv{1203.2827v3}.
+
+\bibitem{LuckSurvey}
+W. L\"uck,
+\href{https://ems.press/content/serial-article-files/36990}{\emph{Approximating
+\Lsq{}-invariants by their classical counterparts}},
+EMS Surv. Math. Sci. \textbf{3} (2016), 269--344.
+Preprint \arxiv{1501.07446v2}.
+
+\bibitem{Manning}
+J. F. Manning,
+\href{https://pi.math.cornell.edu/~jfmanning/teaching/notes/graph_of_groups.pdf}{\emph{Bass--Serre
+theory and complexes of groups}}, lecture notes, Cornell University.
+
+\bibitem{Needham}
+A. Needham, \emph{Residual finiteness of graph wreath products},
+\arxiv{2509.11170v1} (2025).
+
+\bibitem{Nica}
+B. Nica,
+\href{https://www.math.mcgill.ca/bnica/threetheorems.pdf}{\emph{Three
+theorems on linear groups}}, expository notes.
+
+\bibitem{OS}
+B. Okun and K. Schreve,
+\emph{Torsion invariants of complexes of groups},
+\arxiv{2108.08892v2} (rev.\ 2024).
+
+\bibitem{PS}
+S. Papadima and A. I. Suciu, \emph{Toric complexes and Artin kernels},
+\arxiv{0801.3626v2} (2008).
+
+\bibitem{RequirebuzzJoint}
+Requirebuzz,
+\href{https://requirebuzz.github.io/results/joint-finite-quotient-determinants/}{\emph{Joint
+limit sets for finite-quotient determinants}},
+\href{https://requirebuzz.github.io/joint-finite-quotient-determinants-v1.pdf}{first
+edition} (December 27, 2026).
+
+\bibitem{Requirebuzz}
+Requirebuzz, \emph{Torsion approximation in dimensions three and five},
+\hexagon{2612.11627v1} (December 29, 2026).
+
+\bibitem{RequirebuzzNS}
+Requirebuzz, \emph{Zero and transcendental Novikov--Shubin invariants
+of groups with finite classifying spaces},
+\hexagon{2612.11634v1} (December 29, 2026).
+
+\bibitem{Serre}
+J.-P. Serre,
+\href{https://doi.org/10.1007/978-3-642-61856-7}{\emph{Trees}},
+Springer, Berlin, 1980.
+
+\bibitem{Toinet}
+E. Toinet, \emph{Conjugacy \(p\)-separability of right-angled Artin
+groups and applications}, \arxiv{1009.3859v4} (2010, revised 2013).
+
+\bibitem{Vankov}
+V. Vankov, \emph{Large profinite genus and extensions in
+Bestvina--Brady groups}, \arxiv{2610.32775v1} (2026).
+
+\end{thebibliography}
+\end{document}
