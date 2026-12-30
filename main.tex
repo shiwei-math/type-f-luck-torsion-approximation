@@ -32,13 +32,8 @@
 \DeclareMathOperator{\Reg}{Reg}
 \DeclareMathOperator{\vol}{vol}
 \DeclareMathOperator{\GL}{GL}
-\newcommand{\SLthree}{%
-  \special{pdf:code /Span << /ActualText <FEFF0053004C2083> >> BDC}%
-  \mathrm{SL}_3\special{pdf:code EMC}}
-\DeclareRobustCommand{\Lsq}{%
-  \leavevmode
-  \special{pdf:code /Span << /ActualText (\string\376\string\377\string\000L\string\000\string\262) >> BDC}%
-  \(L^2\)\special{pdf:code EMC}}
+\newcommand{\SLthree}{\mathrm{SL}_3}
+\DeclareRobustCommand{\Lsq}{\ensuremath{L^2}}
 \newcommand{\sd}{\operatorname{sd}}
 \newcommand{\dd}{\,\mathrm d}
 \newcommand{\fk}{\det\nolimits^{+}}
@@ -185,8 +180,9 @@ there is a profinitely cofinal normal residual chain with
 For instance \(\{(0,-a)\}\) gives the correct cellular limit and
 zero signed integral limit. The singleton \(\{(-a,0)\}\) interchanges
 the outcomes. The square is a range of realizable values. We make
-no maximality assertion. (For prescribed joint cluster sets of matrix
-pseudodeterminants in finitely generated large groups, see
+no maximality assertion. (For prescribed joint cluster sets of
+normalized log pseudodeterminants of a family of matrices in finitely
+generated residually finite large groups, see
 \cite[Theorem~1]{RequirebuzzJoint} and Section~\ref{sec:related}.)
 The following result explains a difference
 between the groups in these examples. Here \(H\) is the integral
@@ -542,12 +538,12 @@ This semidirect product is a graph-wreath product
 \cite[Theorem~A and \S3.1]{KM}. The lifted Artin action occurs in
 Leary \cite[proof of Corollary~10.5]{Leary} and Leary--Vankov
 \cite[\S2]{LV}. Requirebuzz
-\cite[Theorem~3, Lemmas~5--6, \S4.3, Proposition~9 and \S7]{RequirebuzzNS}
+\cite[Theorem~3, Lemmas~5--6, \S4.3, Proposition~9 and \S7, p.~11]{RequirebuzzNS}
 uses graph-wreath products and a cone resolution, including a cyclic
 diagonal cone comparison, to realize small
 singular spectra in finite classifying spaces. The construction
 there allows cyclic vertex groups. D'Ambrosio
-\cite[Proposition~4.1]{DAmbrosio} independently uses a cyclic product
+\cite[Proposition~4.1]{DAmbrosio} also uses a cyclic product
 and clique comparison for finite-cover integral torsion (see
 Section~\ref{sec:related}). Here we will use both the
 actual pair \((Z,\D)\) and a resolution comparing integral lattices
@@ -2755,10 +2751,11 @@ estimate there includes an error for simultaneous zeros. In
 probability \(5/8\). The two contributions of this event are
 computed separately in \eqref{eq:both}.
 
-For prescribed joint cluster sets of a family of matrix
-pseudodeterminants along one cofinal chain refining a prescribed
-quotient in finitely generated residually finite large groups,
-see Requirebuzz \cite[Theorem~1]{RequirebuzzJoint}. By contrast,
+For prescribed joint cluster sets of normalized log
+pseudodeterminants of a family of matrices along one cofinal normal
+chain refining a prescribed quotient in finitely generated residually
+finite large groups, see requirebuzz
+\cite[Theorem~1]{RequirebuzzJoint}. By contrast,
 Theorem~\ref{thm:square} separates the Smith torsion order from the
 positive singular product on the \emph{same} finite covers, with
 both realized as torsions of a single finite classifying space.
@@ -2869,12 +2866,12 @@ of Fournier-Facio et al.\ \cite[Theorem~1.5]{FF} assumes an
 infinite-dimensional flag complex.
 
 Closest to the geometric setup here is Requirebuzz
-\cite[Theorem~3, Lemmas~5--6, \S4.3, Proposition~9 and \S7]{RequirebuzzNS},
+\cite[Theorem~3, Lemmas~5--6, \S4.3, Proposition~9 and \S7, p.~11]{RequirebuzzNS},
 who constructs finite classifying spaces for graph-wreath products
 to realize zero and transcendental Novikov--Shubin invariants.
 That general framework accommodates cyclic vertex groups, yields a
 mapping-cone resolution with an explicit cyclic diagonal cone
-comparison in \S7, and in its spectral application employs an
+comparison in \S7, p.~11, and in its spectral application employs an
 operator equivalent to Kammeyer's (\(2x-2-y\) becomes
 \(1-2a+2b\) after left multiplication by \(-y^{-1}\) with
 \(a=y^{-1}x\) and \(b=y^{-1}\)). Spectral-density comparison near
@@ -2889,13 +2886,12 @@ Closely related on the homological side is D'Ambrosio
 compact special group with a finite classifying space,
 det-\Lsq{}-acyclic with \(\rho^{(2)}\ge\log m\), realizing every
 nonempty closed subset of \([0,\log m]\) as the cluster set of
-normalized degree-two integral torsion along chains eventually
-contained in every finite-index subgroup, with vanishing in every
-other degree \cite[Theorem~1.2 and Corollary~1.3]{DAmbrosio}.
-Taking the singleton zero gives a group counterexample, and
-\cite[Lemma~3.1]{DAmbrosio} embeds the group in a finite-graph
-Artin group and hence in an integral linear group; passing to
-normal cores yields profinitely cofinal normal chains.
+normalized degree-two integral torsion along cofinal normal chains,
+with normalized log torsion tending to zero in all other degrees
+\cite[Theorem~1.2 and Corollary~1.3]{DAmbrosio}. Taking the singleton
+zero gives a group counterexample, and \cite[Lemma~3.1]{DAmbrosio}
+embeds the group in a finite-graph Artin group and hence in an
+integral linear group.
 His finite comparison \cite[Proposition~4.1]{DAmbrosio} closely
 overlaps Sections~\ref{sec:infinite}--\ref{sec:finite}: it refines
 a prescribed finite quotient while retaining the free-group image,
@@ -2905,12 +2901,13 @@ cyclic subgroup, and uses the clique product with integral error
 \cite[Proposition~5.2 and Remark~5.3]{DAmbrosio} for infinite
 torsion and nonsingular finite inputs. Theorem~1.2 of
 \cite{DAmbrosio} does not assert the all-chain uniform gap of
-Theorem~\ref{thm:uniform}, a joint prescription for integral and
-cellular torsion as in Theorem~\ref{thm:square} or
+Theorem~\ref{thm:uniform}, the integral and cellular prescription of
+Theorem~\ref{thm:square}, its integral and analytic counterpart in
 Corollary~\ref{cor:man}, or the pro-\(3\) Heisenberg construction
 of Theorem~\ref{thm:main}. Nor does a fully cofinal linear
-homological example invalidate Section~\ref{sec:nonlin}, which
-concerns the specific multiplier \(D\) on a Heisenberg subgroup.
+homological example invalidate the final conclusion of
+Section~\ref{sec:nonlin} for the multiplier \(D\) on a Heisenberg
+subgroup.
 
 \subsection{Field coefficients and the integral index}
 The cubical boundary with factors \(v-1\) appears in
@@ -3078,7 +3075,7 @@ towers of closed hyperbolic three-manifolds},
 \hexagon{2611.01284v1} (November 29, 2026).
 
 \bibitem{DAmbrosio}
-I. D'Ambrosio, Nth Research Collective,
+I. D'Ambrosio (Nth Research Collective),
 \emph{A counterexample to L\"uck's torsion approximation conjecture
 for groups},
 \hexagon{2612.11950v1} (December 30, 2026),
@@ -3259,7 +3256,7 @@ S. Papadima and A. I. Suciu, \emph{Toric complexes and Artin kernels},
 \arxiv{0801.3626v2} (2008).
 
 \bibitem{RequirebuzzJoint}
-Requirebuzz,
+requirebuzz,
 \href{https://requirebuzz.github.io/results/joint-finite-quotient-determinants/}{\emph{Joint
 limit sets for finite-quotient determinants}},
 \href{https://requirebuzz.github.io/joint-finite-quotient-determinants-v1.pdf}{first
